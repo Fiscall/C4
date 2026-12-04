@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes Pengertian Mekanik (Tes C4 - Adaptasi BMCT) | Sistem Rekrutmen Teknis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            electric: {
+              600: '#2563EB',
+              700: '#1D4ED8',
+              50: '#EFF6FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { background-color: #FEE2E2; border-color: #EF4444; color: #B91C1C; }
+      50% { background-color: #EF4444; border-color: #B91C1C; color: #FFFFFF; }
+    }
+
+    .timer-critical {
+      animation: pulseWarning 1s infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .mech-svg {
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      user-select: none;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- CUSTOM MODAL / DIALOG (Replacing alert & confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 transform transition-all">
+      <div class="flex items-start gap-4">
+        <div id="modalIconContainer" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-blue-100 text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+          <p id="modalMessage" class="mt-1.5 text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="modalActions" class="mt-6 flex justify-end gap-3">
+        <button id="modalCancelBtn" class="px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+          Batal
+        </button>
+        <button id="modalConfirmBtn" class="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAHAP 1: VALIDASI TOKEN AKSES (TOKEN GATE)                            -->
+  <!-- ===================================================================== -->
+  <div id="tokenView" class="flex-1 flex flex-col">
+    <header class="bg-navy-900 text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-electric-600 flex items-center justify-center shadow-inner">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Recruitment Assessment Security</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Portal Psikotes Rekrutmen Mekanik (Tes C4)</h1>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-xs font-medium bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Tahap 1 dari 5: Verifikasi Token
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+      <div class="max-w-md w-full space-y-6">
+        <!-- Stepper Indicator -->
+        <div class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500">
+          <span class="px-2.5 py-1 rounded-full bg-electric-600 text-white">1. Token</span>
+          <span>→</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">2. Data Diri</span>
+          <span>→</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">3. Instruksi</span>
+          <span>→</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">4. Tes</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-electric-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+            </svg>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Validasi Token Ujian</h2>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Masukkan <strong>Token Akses Sesi</strong> yang diberikan oleh tim HR / Pengawas Ujian untuk membuka formulir registrasi kandidat.
+          </p>
+
+          <form id="tokenForm" class="mt-6 space-y-4">
+            <div>
+              <label for="accessTokenInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Token Akses Psikotes <span class="text-red-500">*</span>
+              </label>
+              <input type="text" id="accessTokenInput" autocomplete="off" placeholder="Masukkan token (contoh: MECH2026)"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono text-base font-bold uppercase tracking-widest text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            </div>
+
+            <div id="tokenErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700 flex items-start gap-2">
+              <svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span id="tokenErrorText">Token tidak valid.</span>
+            </div>
+
+            <button type="submit" id="validateTokenBtn"
+              class="w-full py-3.5 px-6 rounded-xl bg-electric-600 hover:bg-electric-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span id="validateBtnText">Verifikasi & Lanjutkan</span>
+              <svg id="validateBtnIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </form>
+
+          <!-- HR / Examiner Token Reference Box -->
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Panduan Penguji / HR (Token Aktif):</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Aktif</span>
+              </div>
+              <p class="leading-relaxed">
+                Gunakan salah satu kode token resmi berikut untuk memulai sesi:
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1 font-mono">
+                <button type="button" onclick="fillDemoToken('MECH2026')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-blue-500 text-slate-800 font-bold text-xs cursor-pointer transition">MECH2026</button>
+                <button type="button" onclick="fillDemoToken('ALBEA-C4')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-blue-500 text-slate-800 font-bold text-xs cursor-pointer transition">ALBEA-C4</button>
+                <button type="button" onclick="fillDemoToken('DEMO-HR')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-blue-500 text-slate-800 font-bold text-xs cursor-pointer transition">DEMO-HR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAHAP 2: PENGISIAN DATA DIRI KANDIDAT                                 -->
+  <!-- ===================================================================== -->
+  <div id="registrationView" class="hidden flex-1 flex flex-col">
+    <header class="bg-navy-900 text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-electric-600 flex items-center justify-center font-bold">
+            C4
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Tes Pengertian Mekanik (Adaptasi BMCT)</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Registrasi Data Diri Kandidat</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-emerald-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>Token Terverifikasi: <strong id="verifiedTokenBadge">-</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- Stepper -->
+      <div class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ 1. Token</span>
+        <span>→</span>
+        <span class="px-2.5 py-1 rounded-full bg-electric-600 text-white">2. Data Diri</span>
+        <span>→</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">3. Instruksi Sub-Tes</span>
+        <span>→</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">4. Pengerjaan</span>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
+        <div class="border-b border-slate-100 pb-5">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Lengkapi Profil Kandidat</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Pastikan seluruh informasi identitas sesuai dengan dokumen lamaran Anda untuk pencatatan laporan evaluasi HR.
+          </p>
+        </div>
+
+        <form id="candidateForm" class="mt-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="candidateName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Nama Lengkap <span class="text-red-500">*</span>
+              </label>
+              <input type="text" id="candidateName" required placeholder="Contoh: Ahmad Fauzi"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            </div>
+
+            <div>
+              <label for="candidateId" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                NIK / No. KTP / ID Kandidat <span class="text-red-500">*</span>
+              </label>
+              <input type="text" id="candidateId" required placeholder="Contoh: 3374011205980002"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            </div>
+
+            <div>
+              <label for="candidatePosition" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Posisi yang Dilamar <span class="text-red-500">*</span>
+              </label>
+              <select id="candidatePosition" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                <option value="">-- Pilih Posisi Teknis --</option>
+                <option value="Mekanik Produksi">Mekanik Produksi (Production Mechanic)</option>
+                <option value="Teknisi Maintenance">Teknisi Maintenance / Millwright</option>
+                <option value="Utility Technician">Utility Technician (Boiler, Chiller, Compressor)</option>
+                <option value="Mold & Tooling Technician">Mold & Tooling Technician</option>
+                <option value="Teknisi Elektrik & Otomasi">Teknisi Elektrik & Otomasi</option>
+                <option value="Operator Mesin Senior">Operator Mesin Senior</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="candidatePlant" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Plant / Lokasi Tes <span class="text-red-500">*</span>
+              </label>
+              <select id="candidatePlant" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                <option value="">-- Pilih Lokasi Plant --</option>
+                <option value="Plant Semarang / Demak">Plant Semarang / Demak</option>
+                <option value="Plant Surabaya">Plant Surabaya</option>
+                <option value="Plant Mojokerto">Plant Mojokerto</option>
+                <option value="Plant Cikarang / Bekasi">Plant Cikarang / Bekasi</option>
+                <option value="Head Office / Online Assessment">Head Office / Online Assessment</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="candidateEducation" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Pendidikan Terakhir <span class="text-red-500">*</span>
+              </label>
+              <select id="candidateEducation" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                <option value="">-- Pilih Jenjang & Jurusan --</option>
+                <option value="SMK Teknik Mesin / Otomotif">SMK Teknik Mesin / Otomotif / Mekatronika</option>
+                <option value="SMK Teknik Elektro / Listrik">SMK Teknik Elektro / Listrik Industri</option>
+                <option value="D3 Teknik Mesin / Manufaktur">D3 Teknik Mesin / Manufaktur / Mekatronika</option>
+                <option value="D3 Teknik Elektro / Konversi Energi">D3 Teknik Elektro / Konversi Energi</option>
+                <option value="S1 / D4 Teknik Mesin / Industri">S1 / D4 Teknik Mesin / Teknik Industri</option>
+                <option value="Lainnya (Non-Teknik / Umum)">Lainnya (Non-Teknik / Umum)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Test Mode Selection -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">
+              Pilih Paket / Mode Pengujian <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="relative flex items-start p-4 rounded-xl border-2 border-blue-600 bg-blue-50/50 cursor-pointer transition" id="modeCardStandard">
+                <input type="radio" name="testMode" value="standard" checked class="mt-1 text-blue-600 focus:ring-blue-500" onchange="updateModeCards()">
+                <div class="ml-3">
+                  <span class="block text-sm font-bold text-slate-900">Mode Standar (68 Soal)</span>
+                  <span class="block text-xs text-slate-600 mt-1">Durasi Total: <strong>30 Menit</strong> • 8 Sub-Tes Lengkap (9, 9, 9, 8, 9, 8, 8, 8 soal)</span>
+                </div>
+              </label>
+
+              <label class="relative flex items-start p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition" id="modeCardQuick">
+                <input type="radio" name="testMode" value="quick" class="mt-1 text-blue-600 focus:ring-blue-500" onchange="updateModeCards()">
+                <div class="ml-3">
+                  <span class="block text-sm font-bold text-slate-900">Mode Simulasi Cepat (24 Soal)</span>
+                  <span class="block text-xs text-slate-600 mt-1">Durasi Total: <strong>10 Menit</strong> • 8 Sub-Tes Proporsional (3 soal per sub-tes)</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="regErrorMsg" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="backToTokenGate()"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              ← Ganti Token
+            </button>
+            <button type="submit"
+              class="px-6 py-3.5 rounded-xl bg-electric-600 hover:bg-electric-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition flex items-center gap-2 cursor-pointer ml-auto">
+              <span>Lanjut ke Instruksi Sub-Tes 1</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAHAP 3: LAYAR INSTRUKSI KHUSUS PER MASING-MASING SUB-TES             -->
+  <!-- ===================================================================== -->
+  <div id="subtestInstructionView" class="hidden flex-1 flex flex-col">
+    <header class="bg-navy-900 text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-electric-600 flex items-center justify-center font-extrabold text-sm">
+            C4
+          </div>
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-400">Panduan & Contoh Soal Sub-Tes</span>
+            <h1 id="instHeaderCandidate" class="text-sm sm:text-base font-bold leading-tight">-</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <span id="instGlobalTimerBadge" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-amber-300">
+            Sisa Waktu Total: <span id="instTimerText">30:00</span>
+          </span>
+          <span id="instStepBadge" class="px-3 py-1.5 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 text-xs font-bold">
+            Sub-Tes 1 dari 8
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- 8 Sub-Test Stepper Progress Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2.5">
+          <span>Peta Rangkaian 8 Sub-Tes Mekanik</span>
+          <span id="instCompletedSummary" class="text-electric-600">0 dari 8 Sub-Tes Selesai</span>
+        </div>
+        <div id="subtestProgressDots" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Main Instruction Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span id="instSubtestTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold mb-2">
+              INSTRUKSI KHUSUS SUB-TES 1 DARI 8
+            </span>
+            <h2 id="instSubtestTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Hukum Katrol (Pulley System)
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="block text-[10px] font-bold uppercase text-slate-500">Jumlah Soal</span>
+              <span id="instQuestionCount" class="text-base font-extrabold text-navy-900">9 Soal</span>
+            </div>
+            <div class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="block text-[10px] font-bold uppercase text-slate-500">Estimasi Waktu</span>
+              <span id="instEstTime" class="text-base font-extrabold text-electric-600">~4 Menit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principle & Rules -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-electric-600"></span>
+              Prinsip Kerja & Fokus Pengamatan
+            </h3>
+            <p id="instPrincipleText" class="text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+          <div class="md:col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Aturan Pengerjaan Sub-Tes:</h4>
+            <ul id="instRulesList" class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed"></ul>
+          </div>
+        </div>
+
+        <!-- Interactive Example Specific to Current Sub-Test -->
+        <div class="bg-slate-50/90 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+              Contoh Soal Interaktif Sub-Tes Ini
+            </span>
+            <span class="text-xs text-slate-500 font-medium">Klik salah satu opsi di bawah untuk menguji pemahaman sebelum mulai</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-center">
+              <div id="instSampleSvg" class="w-full"></div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <p id="instSampleQuestion" class="text-sm font-bold text-slate-900 leading-relaxed"></p>
+              <div id="instSampleOptions" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div id="instSampleFeedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div>
+
+        <!-- Start Sub-Test Action Button -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+          <p class="text-xs text-slate-500">
+            * Timer utama ujian berjalan selama sesi pengerjaan berlangsung. Pastikan Anda siap sebelum menekan tombol mulai.
+          </p>
+          <button type="button" id="startSubtestBtn" onclick="startCurrentSubtest()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-electric-600 hover:bg-electric-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+            <span id="startSubtestBtnLabel">Mulai Sub-Tes 1</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAHAP 4: PENGERJAAN SOAL PER SUB-TES                                  -->
+  <!-- ===================================================================== -->
+  <div id="testView" class="hidden flex-1 flex flex-col">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-navy-900 text-white border-b border-slate-800 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-electric-600 flex items-center justify-center font-extrabold text-sm">
+            C4
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="headerSubtestBadge" class="text-xs font-bold text-blue-400 uppercase tracking-wide">Sub-Tes 1/8 - Hukum Katrol</span>
+            </div>
+            <p id="headerCandidateInfo" class="text-xs text-slate-300 truncate max-w-[230px] sm:max-w-md"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+          <div class="hidden md:flex flex-col items-end text-xs">
+            <span class="text-slate-400">Progres Sub-Tes Ini</span>
+            <span id="headerProgressText" class="font-bold text-white">0 / 9 Terjawab</span>
+          </div>
+
+          <!-- Global Countdown Timer -->
+          <div id="timerBox" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-base sm:text-lg font-bold transition-colors">
+            <svg class="w-5 h-5 text-blue-400" id="timerIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="timerDisplay">30:00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left / Main Question Card (8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden flex flex-col">
+          <!-- Question Meta Header -->
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold">
+                Soal 1 dari 9
+              </span>
+              <span id="qCategoryBadge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
+                Sub-Tes 1: Hukum Katrol
+              </span>
+            </div>
+
+            <button type="button" id="flagBtn" onclick="toggleFlagCurrent()"
+              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+              </svg>
+              <span id="flagBtnText">Tandai Ragu-ragu</span>
+            </button>
+          </div>
+
+          <!-- Diagram + Question Body -->
+          <div class="p-6 space-y-6">
+            <!-- Technical SVG Diagram Container -->
+            <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[215px]">
+              <div id="svgDiagramContainer" class="w-full max-w-lg flex items-center justify-center"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div>
+              <h2 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h2>
+            </div>
+
+            <!-- Multiple Choice Options -->
+            <div id="optionsContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="prevBtn" onclick="navigateSubtestQuestion(-1)"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              Sebelumnya
+            </button>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <button type="button" id="nextBtn" onclick="navigateSubtestQuestion(1)"
+                class="px-5 py-2.5 rounded-xl bg-electric-600 hover:bg-electric-700 text-white text-sm font-semibold flex items-center gap-2 shadow-xs transition cursor-pointer">
+                Selanjutnya
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+
+              <button type="button" id="finishSubtestBtn" onclick="confirmFinishSubtest()"
+                class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span id="finishSubtestBtnLabel">Selesai Sub-Tes 1 & Lanjut ke Instruksi Sub-Tes 2</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Sub-Test Question Grid Navigator (4 cols) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sticky top-20 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h3 id="sidebarSubtestTitle" class="text-sm font-bold text-slate-900">Navigasi Sub-Tes 1</h3>
+              <span id="sidebarOverallProgress" class="text-[11px] text-slate-500">Total Keseluruhan: 0 / 68</span>
+            </div>
+            <span id="sidebarProgressBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">
+              0 / 9
+            </span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-electric-600 inline-block"></span> Sudah dijawab
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Ragu-ragu
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum dijawab
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-white ring-2 ring-navy-900 inline-block"></span> Soal aktif
+            </div>
+          </div>
+
+          <!-- Number Boxes Grid for Active Sub-Test -->
+          <div id="questionGrid" class="grid grid-cols-5 gap-2 p-1">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <button type="button" onclick="confirmFinishSubtest()"
+              class="w-full py-2.5 px-4 rounded-xl border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer" id="sidebarFinishSubtestBtn">
+              Selesaikan Sub-Tes Ini
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAHAP 5: DASBOR HASIL & EVALUASI HR / REKRUTER                        -->
+  <!-- ===================================================================== -->
+  <div id="resultView" class="hidden flex-1 flex flex-col">
+    <!-- Top Bar -->
+    <header class="bg-navy-900 text-white border-b border-slate-800 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-electric-600 flex items-center justify-center font-bold">
+            HR
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Laporan Evaluasi Psikotes Mekanik</span>
+            <h1 class="text-base sm:text-lg font-bold">Hasil Tes Pengertian Mekanik (Tes C4 - BMCT)</h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="exportToCSV()"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Ekspor CSV (Excel)
+          </button>
+          <button type="button" onclick="window.print()"
+            class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            Cetak Laporan (PDF)
+          </button>
+          <button type="button" onclick="resetToHome()"
+            class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Sesi Kandidat Baru
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- Candidate Summary & Overall Score Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 print-shadow-none">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Profil Kandidat</span>
+              <span id="resTokenUsed" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-bold">Token: -</span>
+            </div>
+            <h2 id="resName" class="text-2xl font-extrabold text-slate-900">-</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 pt-1 text-xs sm:text-sm text-slate-600">
+              <span>NIK / ID Kandidat: <strong id="resId" class="font-mono text-slate-800">-</strong></span>
+              <span>Posisi Dilamar: <strong id="resPosition" class="text-slate-800">-</strong></span>
+              <span>Plant / Lokasi: <strong id="resPlant" class="text-slate-800">-</strong></span>
+              <span>Pendidikan: <strong id="resEducation" class="text-slate-800">-</strong></span>
+              <span class="sm:col-span-2">Waktu Selesai: <strong id="resDate" class="text-slate-800">-</strong></span>
+            </div>
+          </div>
+
+          <div id="resGradeBadge" class="px-5 py-4 rounded-2xl border text-left lg:text-right shrink-0">
+            <span class="block text-xs font-bold uppercase tracking-wider opacity-80">Rekomendasi Rekrutmen HR</span>
+            <span id="resGradeText" class="text-lg sm:text-xl font-extrabold block mt-0.5">-</span>
+          </div>
+        </div>
+
+        <!-- 4 KPI Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <span class="text-xs font-semibold text-slate-500">Total Skor Jawaban Benar</span>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="resScoreRatio" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0 / 68</span>
+            </div>
+            <span id="resBreakdownCount" class="text-xs text-slate-500 mt-1 block">0 Salah • 0 Kosong</span>
+          </div>
+
+          <div class="bg-blue-50/70 rounded-2xl p-4 border border-blue-200/80">
+            <span class="text-xs font-semibold text-blue-700">Persentase Akurasi</span>
+            <div class="mt-1 flex items-baseline gap-1">
+              <span id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-electric-600">0%</span>
+            </div>
+            <span class="text-xs text-blue-600/80 mt-1 block">Passing Grade Teknis: ≥ 65%</span>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <span class="text-xs font-semibold text-slate-500">Durasi Pengerjaan</span>
+            <div class="mt-1">
+              <span id="resTimeTaken" class="text-2xl sm:text-3xl font-extrabold font-mono text-navy-900">00:00</span>
+            </div>
+            <span id="resModeLabel" class="text-xs text-slate-500 mt-1 block">Mode Standar</span>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <span class="text-xs font-semibold text-slate-500">Kecepatan Rata-rata</span>
+            <div class="mt-1">
+              <span id="resAvgSpeed" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0 dtk</span>
+            </div>
+            <span class="text-xs text-slate-500 mt-1 block">Per butir soal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Sub-Test Competency Breakdown -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 print-shadow-none">
+        <div class="mb-6">
+          <h3 class="text-lg font-bold text-slate-900">Analisis Kompetensi per 8 Sub-Tes Mekanik</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Pemetaan penguasaan prinsip fisika & mekanika terapan kandidat pada setiap modul sub-tes.</p>
+        </div>
+
+        <div id="categoryBreakdownContainer" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- HR Answer Review Toggle Section -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 print-shadow-none">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Pembahasan Lengkap & Kunci Jawaban per Sub-Tes</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Tinjau jawaban kandidat beserta ilustrasi diagram dan analisis teknis untuk keperluan wawancara.</p>
+          </div>
+          <button type="button" id="toggleReviewBtn" onclick="toggleAnswerReview()"
+            class="no-print px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+            <span id="toggleReviewBtnText">Lihat Pembahasan Lengkap</span>
+          </button>
+        </div>
+
+        <div id="reviewListContainer" class="hidden mt-6 pt-6 border-t border-slate-200 space-y-6">
+          <!-- Sub-Test & Status Filter Controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-600">Filter Sub-Tes:</span>
+              <select id="reviewSubtestFilter" onchange="renderReviewItems()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800">
+                <option value="all">Semua Sub-Tes (1 - 8)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setReviewStatusFilter('all')" class="review-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer" data-status="all">Semua</button>
+              <button type="button" onclick="setReviewStatusFilter('wrong')" class="review-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer" data-status="wrong">Salah / Kosong</button>
+              <button type="button" onclick="setReviewStatusFilter('correct')" class="review-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer" data-status="correct">Benar</button>
+            </div>
+          </div>
+
+          <div id="reviewItemsWrapper" class="space-y-4"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE: SVG + 8 SUB-TEST METADATA + 68 QUESTIONS + LOGIC   -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 1. VALID ACCESS TOKENS CONFIGURATION
+     */
+    const VALID_TOKENS = [
+      'MECH2026',
+      'ALBEA-C4',
+      'DEMO-HR',
+      'TEKNISI-C4',
+      'REKRUTMEN26'
+    ];
+
+    /**
+     * 2. PARAMETRIC TECHNICAL SVG DIAGRAM GENERATOR
+     */
+    function renderTechnicalSVG(cfg) {
+      const defs = `
+        <defs>
+          <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="0.8"/>
+          </pattern>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+          </marker>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+          </marker>
+          <marker id="arrDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+          </marker>
+          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0.85"/>
+          </linearGradient>
+          <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#94A3B8"/>
+            <stop offset="50%" stop-color="#CBD5E1"/>
+            <stop offset="100%" stop-color="#64748B"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="220" fill="url(#bpGrid)" rx="10"/>
+      `;
+
+      let content = '';
+
+      switch (cfg.type) {
+        case 'pulley_compare': {
+          const drawSys = (xOffset, label, movableCount, weightLabel, forceLabel) => {
+            let s = `<g transform="translate(${xOffset}, 15)">`;
+            s += `<rect x="10" y="0" width="140" height="10" fill="#334155" rx="2"/>`;
+            s += `<text x="80" y="182" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">${label}</text>`;
+            if (movableCount === 0) {
+              s += `<line x1="65" y1="10" x2="65" y2="35" stroke="#475569" stroke-width="3"/>`;
+              s += `<circle cx="65" cy="45" r="20" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.5"/>`;
+              s += `<circle cx="65" cy="45" r="4" fill="#0F172A"/>`;
+              s += `<line x1="45" y1="45" x2="45" y2="115" stroke="#0F172A" stroke-width="2.5"/>`;
+              s += `<line x1="85" y1="45" x2="110" y2="120" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+              s += `<rect x="27" y="115" width="36" height="32" fill="#1E293B" rx="4"/>`;
+              s += `<text x="45" y="135" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${weightLabel}</text>`;
+              s += `<text x="122" y="112" font-size="11" font-weight="bold" fill="#DC2626">${forceLabel}</text>`;
+            } else if (movableCount === 1) {
+              s += `<line x1="50" y1="10" x2="50" y2="32" stroke="#475569" stroke-width="3"/>`;
+              s += `<circle cx="50" cy="42" r="16" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.5"/>`;
+              s += `<circle cx="50" cy="42" r="3.5" fill="#0F172A"/>`;
+              s += `<circle cx="80" cy="95" r="16" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>`;
+              s += `<circle cx="80" cy="95" r="3.5" fill="#0F172A"/>`;
+              s += `<line x1="96" y1="10" x2="96" y2="95" stroke="#0F172A" stroke-width="2.2"/>`;
+              s += `<line x1="64" y1="42" x2="64" y2="95" stroke="#0F172A" stroke-width="2.2"/>`;
+              s += `<line x1="34" y1="42" x2="22" y2="115" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+              s += `<line x1="80" y1="111" x2="80" y2="125" stroke="#475569" stroke-width="2.5"/>`;
+              s += `<rect x="62" y="125" width="36" height="30" fill="#1E293B" rx="4"/>`;
+              s += `<text x="80" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${weightLabel}</text>`;
+              s += `<text x="14" y="132" font-size="11" font-weight="bold" fill="#DC2626">${forceLabel}</text>`;
+            } else {
+              s += `<line x1="65" y1="10" x2="65" y2="28" stroke="#475569" stroke-width="3"/>`;
+              s += `<rect x="47" y="28" width="36" height="28" rx="8" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>`;
+              s += `<rect x="47" y="82" width="36" height="28" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>`;
+              [52, 60, 69, 77].forEach(rx => {
+                s += `<line x1="${rx}" y1="56" x2="${rx}" y2="82" stroke="#0F172A" stroke-width="2"/>`;
+              });
+              s += `<line x1="83" y1="40" x2="115" y2="110" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+              s += `<rect x="47" y="118" width="36" height="30" fill="#1E293B" rx="4"/>`;
+              s += `<text x="65" y="137" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${weightLabel}</text>`;
+              s += `<text x="120" y="105" font-size="11" font-weight="bold" fill="#DC2626">${forceLabel}</text>`;
+            }
+            s += `</g>`;
+            return s;
+          };
+          content += drawSys(25, cfg.labelA || 'Sistem A', cfg.movA ?? 0, cfg.wA || '100 kg', cfg.fA || 'F₁');
+          content += `<line x1="210" y1="20" x2="210" y2="200" stroke="#CBD5E1" stroke-dasharray="5,5" stroke-width="1.5"/>`;
+          content += drawSys(235, cfg.labelB || 'Sistem B', cfg.movB ?? 1, cfg.wB || '100 kg', cfg.fB || 'F₂');
+          break;
+        }
+
+        case 'pulley_single': {
+          const strands = cfg.strands || 3;
+          content += `<rect x="110" y="12" width="200" height="12" fill="#334155" rx="3"/>`;
+          content += `<rect x="180" y="34" width="60" height="34" rx="10" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.5"/>`;
+          content += `<line x1="210" y1="24" x2="210" y2="34" stroke="#334155" stroke-width="4"/>`;
+          content += `<rect x="180" y="105" width="60" height="34" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>`;
+          const step = 44 / Math.max(1, strands - 1);
+          for (let i = 0; i < strands; i++) {
+            const x = strands === 1 ? 210 : 188 + i * step;
+            content += `<line x1="${x}" y1="68" x2="${x}" y2="105" stroke="#0F172A" stroke-width="2.3"/>`;
+          }
+          content += `<line x1="240" y1="50" x2="295" y2="125" stroke="#DC2626" stroke-width="2.8" marker-end="url(#arrRed)"/>`;
+          content += `<text x="305" y="125" font-size="13" font-weight="bold" fill="#DC2626">${cfg.forceLabel || 'F = ?'}</text>`;
+          content += `<line x1="210" y1="139" x2="210" y2="155" stroke="#334155" stroke-width="3"/>`;
+          content += `<rect x="175" y="155" width="70" height="38" fill="#0F172A" rx="6"/>`;
+          content += `<text x="210" y="179" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFF">${cfg.weightLabel || 'W = 300 N'}</text>`;
+          content += `<text x="115" y="92" font-size="11" font-weight="600" fill="#475569">${strands} Tali Penopang</text>`;
+          break;
+        }
+
+        case 'gears': {
+          const gears = cfg.gears || [
+            { x: 110, y: 110, r: 42, label: 'A', teeth: '20T', dir: 'cw' },
+            { x: 194, y: 110, r: 42, label: 'B', teeth: '20T', dir: null }
+          ];
+          gears.forEach((g, idx) => {
+            const fill = idx === 0 ? '#DBEAFE' : (idx === gears.length - 1 ? '#FEF3C7' : '#E2E8F0');
+            const stroke = idx === 0 ? '#1D4ED8' : (idx === gears.length - 1 ? '#B45309' : '#334155');
+            content += `<g transform="translate(${g.x}, ${g.y})">`;
+            content += `<circle r="${g.r}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-dasharray="7,4.5"/>`;
+            content += `<circle r="${g.r - 7}" fill="#FFFFFF" stroke="${stroke}" stroke-width="1.8"/>`;
+            content += `<circle r="6" fill="#0F172A"/>`;
+            content += `<text y="-10" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">${g.label}</text>`;
+            if (g.teeth) {
+              content += `<text y="22" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${g.teeth}</text>`;
+            }
+            if (g.dir === 'cw') {
+              content += `<path d="M -22 -18 A 28 28 0 0 1 22 -18" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+            } else if (g.dir === 'ccw') {
+              content += `<path d="M 22 -18 A 28 28 0 0 0 -22 -18" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+            }
+            content += `</g>`;
+          });
+          if (cfg.caption) {
+            content += `<text x="210" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">${cfg.caption}</text>`;
+          }
+          break;
+        }
+
+        case 'lever': {
+          const fulcrumX = cfg.fulcrumX || 210;
+          const leftLabel = cfg.leftLabel || 'Beban W';
+          const rightLabel = cfg.rightLabel || 'Kuasa F';
+          const dLeft = cfg.dLeft || '2 m';
+          const dRight = cfg.dRight || '4 m';
+
+          content += `<rect x="55" y="96" width="310" height="10" fill="#334155" rx="3"/>`;
+          content += `<polygon points="${fulcrumX},106 ${fulcrumX - 18},142 ${fulcrumX + 18},142" fill="#2563EB"/>`;
+          content += `<rect x="${fulcrumX - 28}" y="142" width="56" height="8" fill="#0F172A" rx="2"/>`;
+          content += `<text x="${fulcrumX}" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E40AF">Titik Tumpu</text>`;
+
+          content += `<rect x="65" y="60" width="44" height="36" fill="#0F172A" rx="5"/>`;
+          content += `<text x="87" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${leftLabel}</text>`;
+
+          if (cfg.rightIsWeight) {
+            content += `<rect x="311" y="60" width="44" height="36" fill="#0F172A" rx="5"/>`;
+            content += `<text x="333" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${rightLabel}</text>`;
+          } else {
+            content += `<line x1="345" y1="45" x2="345" y2="92" stroke="#DC2626" stroke-width="3" marker-end="url(#arrRed)"/>`;
+            content += `<text x="345" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#DC2626">${rightLabel}</text>`;
+          }
+
+          content += `<line x1="87" y1="120" x2="${fulcrumX - 5}" y2="120" stroke="#64748B" stroke-width="1.5" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>`;
+          content += `<text x="${(87 + fulcrumX) / 2}" y="115" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">${dLeft}</text>`;
+
+          content += `<line x1="${fulcrumX + 5}" y1="120" x2="340" y2="120" stroke="#64748B" stroke-width="1.5" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>`;
+          content += `<text x="${(fulcrumX + 340) / 2}" y="115" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">${dRight}</text>`;
+          break;
+        }
+
+        case 'stability': {
+          const items = cfg.items || [
+            { label: 'A', w: 34, h: 110, tilt: 12 },
+            { label: 'B', w: 74, h: 55, tilt: 0 },
+            { label: 'C', w: 46, h: 90, tilt: 8 }
+          ];
+          content += `<line x1="30" y1="175" x2="390" y2="175" stroke="#0F172A" stroke-width="3"/>`;
+          const spacing = 360 / items.length;
+          items.forEach((it, i) => {
+            const cx = 30 + spacing * i + spacing / 2;
+            const yTop = 175 - it.h;
+            content += `<g transform="rotate(${it.tilt || 0}, ${cx}, 175)">`;
+            content += `<rect x="${cx - it.w / 2}" y="${yTop}" width="${it.w}" height="${it.h}" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.5" rx="3"/>`;
+            const cgY = yTop + it.h * (it.cgRatio || 0.5);
+            content += `<circle cx="${cx}" cy="${cgY}" r="5" fill="#DC2626"/>`;
+            content += `<text x="${cx}" y="${cgY - 8}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#DC2626">CG</text>`;
+            content += `</g>`;
+            content += `<text x="${cx}" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">${it.label}</text>`;
+          });
+          break;
+        }
+
+        case 'bridge_load': {
+          const loadX = cfg.loadX || 140;
+          content += `<rect x="60" y="85" width="300" height="14" fill="#475569" rx="2"/>`;
+          content += `<polygon points="75,99 60,145 90,145" fill="#1E40AF"/>`;
+          content += `<text x="75" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">Penyangga A</text>`;
+          content += `<polygon points="345,99 330,145 360,145" fill="#1E40AF"/>`;
+          content += `<text x="345" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">Penyangga B</text>`;
+          content += `<rect x="${loadX - 24}" y="45" width="48" height="40" fill="#DC2626" rx="5"/>`;
+          content += `<text x="${loadX}" y="69" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFF">${cfg.loadLabel || '600 kg'}</text>`;
+          content += `<text x="210" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${cfg.caption || 'Posisi beban berada lebih dekat ke Penyangga A'}</text>`;
+          break;
+        }
+
+        case 'hydraulic': {
+          content += `<path d="M 80 55 L 80 175 L 340 175 L 340 55 L 250 55 L 250 130 L 130 130 L 130 55 Z" fill="url(#waterGrad)" stroke="#1E40AF" stroke-width="2.5"/>`;
+          content += `<rect x="82" y="48" width="46" height="12" fill="#0F172A"/>`;
+          content += `<line x1="105" y1="15" x2="105" y2="45" stroke="#DC2626" stroke-width="3" marker-end="url(#arrRed)"/>`;
+          content += `<text x="105" y="12" text-anchor="middle" font-size="11" font-weight="bold" fill="#DC2626">${cfg.f1 || 'F₁ = 50 N (A₁ = 10 cm²)'}</text>`;
+          content += `<rect x="252" y="48" width="86" height="14" fill="#0F172A"/>`;
+          content += `<rect x="270" y="16" width="50" height="32" fill="#334155" rx="4"/>`;
+          content += `<text x="295" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${cfg.w2 || 'W₂ = ?'}</text>`;
+          content += `<text x="295" y="198" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E40AF">${cfg.a2 || 'Luas Penampang A₂ = 100 cm²'}</text>`;
+          break;
+        }
+
+        case 'hydrostatic': {
+          if (cfg.sub === 'holes') {
+            content += `<rect x="110" y="30" width="110" height="160" fill="url(#waterGrad)" stroke="#0F172A" stroke-width="3"/>`;
+            content += `<line x1="110" y1="30" x2="220" y2="30" stroke="#F8FAFC" stroke-width="4"/>`;
+            const holes = [
+              { y: 65, label: 'A' },
+              { y: 115, label: 'B' },
+              { y: 165, label: 'C' }
+            ];
+            holes.forEach(h => {
+              content += `<circle cx="220" cy="${h.y}" r="4" fill="#FFF" stroke="#0F172A" stroke-width="1.5"/>`;
+              content += `<text x="206" y="${h.y + 4}" font-size="12" font-weight="bold" fill="#FFF">${h.label}</text>`;
+            });
+            content += `<line x1="80" y1="190" x2="375" y2="190" stroke="#0F172A" stroke-width="2.5"/>`;
+          } else {
+            content += `<path d="M 65 45 L 85 45 L 85 155 L 155 155 L 135 45 L 175 45 L 185 155 L 255 155 L 245 45 L 325 45 L 315 175 L 75 175 Z" fill="url(#waterGrad)" stroke="#1E40AF" stroke-width="2.5"/>`;
+            content += `<line x1="55" y1="65" x2="345" y2="65" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+            content += `<text x="80" y="38" font-size="12" font-weight="bold" fill="#0F172A">A</text>`;
+            content += `<text x="155" y="38" font-size="12" font-weight="bold" fill="#0F172A">B</text>`;
+            content += `<text x="285" y="38" font-size="12" font-weight="bold" fill="#0F172A">C</text>`;
+            content += `<text x="210" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Permukaan cairan diam pada bejana berhubungan</text>`;
+          }
+          break;
+        }
+
+        case 'venturi': {
+          content += `<path d="M 40 90 L 145 90 L 180 110 L 240 110 L 275 90 L 380 90 L 380 150 L 275 150 L 240 130 L 180 130 L 145 150 L 40 150 Z" fill="url(#waterGrad)" stroke="#1E40AF" stroke-width="2.5"/>`;
+          content += `<rect x="95" y="30" width="14" height="60" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>`;
+          content += `<rect x="203" y="55" width="14" height="55" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>`;
+          content += `<rect x="310" y="30" width="14" height="60" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>`;
+          content += `<text x="102" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">Pipa A</text>`;
+          content += `<text x="210" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#DC2626">Pipa B</text>`;
+          content += `<text x="317" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">Pipa C</text>`;
+          content += `<line x1="55" y1="120" x2="115" y2="120" stroke="#FFF" stroke-width="2.5" marker-end="url(#arrDark)"/>`;
+          content += `<text x="210" y="185" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Aliran fluida dari kiri ke kanan</text>`;
+          break;
+        }
+
+        case 'belt': {
+          const crossed = cfg.crossed || false;
+          const r1 = cfg.r1 || 42;
+          const r2 = cfg.r2 || 26;
+          const x1 = 115, y1 = 105;
+          const x2 = 305, y2 = 105;
+
+          if (crossed) {
+            content += `<line x1="${x1}" y1="${y1 - r1}" x2="${x2}" y2="${y2 + r2}" stroke="#0F172A" stroke-width="3"/>`;
+            content += `<line x1="${x1}" y1="${y1 + r1}" x2="${x2}" y2="${y2 - r2}" stroke="#0F172A" stroke-width="3"/>`;
+          } else {
+            content += `<line x1="${x1}" y1="${y1 - r1}" x2="${x2}" y2="${y2 - r2}" stroke="#0F172A" stroke-width="3"/>`;
+            content += `<line x1="${x1}" y1="${y1 + r1}" x2="${x2}" y2="${y2 + r2}" stroke="#0F172A" stroke-width="3"/>`;
+          }
+
+          content += `<circle cx="${x1}" cy="${y1}" r="${r1}" fill="#DBEAFE" stroke="#1E40AF" stroke-width="3"/>`;
+          content += `<circle cx="${x1}" cy="${y1}" r="6" fill="#0F172A"/>`;
+          content += `<path d="M ${x1 - 20} ${y1 - 15} A 25 25 0 0 1 ${x1 + 20} ${y1 - 15}" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+          content += `<text x="${x1}" y="${y1 + r1 + 22}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">${cfg.label1 || 'Puli Penggerak A'}</text>`;
+
+          content += `<circle cx="${x2}" cy="${y2}" r="${r2}" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>`;
+          content += `<circle cx="${x2}" cy="${y2}" r="5" fill="#0F172A"/>`;
+          content += `<text x="${x2}" y="${y2 + r2 + 28}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">${cfg.label2 || 'Puli B'}</text>`;
+
+          content += `<text x="210" y="25" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2563EB">${crossed ? 'Konfigurasi Sabuk Menyilang (Crossed Belt)' : 'Konfigurasi Sabuk Terbuka (Open Belt)'}</text>`;
+          break;
+        }
+
+        case 'inclined': {
+          content += `<polygon points="70,170 330,170 330,65" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>`;
+          content += `<g transform="translate(195, 118) rotate(-22)">`;
+          content += `<rect x="-22" y="-28" width="44" height="28" fill="#2563EB" stroke="#0F172A" stroke-width="2" rx="3"/>`;
+          content += `<text x="0" y="-10" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">${cfg.boxLabel || 'M'}</text>`;
+          content += `<line x1="22" y1="-14" x2="65" y2="-14" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)"/>`;
+          content += `</g>`;
+          content += `<text x="348" y="120" font-size="11" font-weight="bold" fill="#0F172A">h = ${cfg.height || '2 m'}</text>`;
+          content += `<text x="200" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${cfg.caption || 'Bidang miring dengan kemiringan tertentu'}</text>`;
+          break;
+        }
+
+        case 'pendulum_centrifugal': {
+          content += `<rect x="150" y="12" width="120" height="10" fill="#334155" rx="2"/>`;
+          content += `<path d="M 110 110 A 115 115 0 0 0 310 110" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>`;
+          content += `<line x1="210" y1="22" x2="210" y2="145" stroke="#0F172A" stroke-width="2.5"/>`;
+          content += `<circle cx="210" cy="145" r="16" fill="#DC2626" stroke="#0F172A" stroke-width="2"/>`;
+          content += `<line x1="226" y1="145" x2="295" y2="145" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrBlue)"/>`;
+          content += `<text x="302" y="149" font-size="11" font-weight="bold" fill="#2563EB">Arah A</text>`;
+          content += `<line x1="210" y1="129" x2="210" y2="75" stroke="#475569" stroke-width="2" marker-end="url(#arrDark)"/>`;
+          content += `<text x="218" y="82" font-size="11" font-weight="bold" fill="#475569">B</text>`;
+          content += `<line x1="210" y1="161" x2="210" y2="202" stroke="#475569" stroke-width="2" marker-end="url(#arrDark)"/>`;
+          content += `<text x="218" y="198" font-size="11" font-weight="bold" fill="#475569">C</text>`;
+          content += `<text x="95" y="175" font-size="11" font-weight="600" fill="#334155">Tali putus di titik terendah</text>`;
+          break;
+        }
+
+        case 'heat_conduction': {
+          content += `<rect x="95" y="82" width="245" height="20" fill="url(#metalGrad)" stroke="#334155" stroke-width="2" rx="3"/>`;
+          content += `<path d="M 75 125 Q 60 100 75 75 Q 92 98 75 125 Z" fill="#F97316"/>`;
+          content += `<path d="M 75 120 Q 67 104 75 88 Q 84 104 75 120 Z" fill="#FACC15"/>`;
+          content += `<text x="75" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#DC2626">Sumber Panas</text>`;
+          [
+            { x: 155, label: 'A' },
+            { x: 235, label: 'B' },
+            { x: 315, label: 'C' }
+          ].forEach(p => {
+            content += `<line x1="${p.x}" y1="102" x2="${p.x}" y2="132" stroke="#0F172A" stroke-width="2.5"/>`;
+            content += `<circle cx="${p.x}" cy="104" r="4" fill="#DC2626"/>`;
+            content += `<text x="${p.x}" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">Pin ${p.label}</text>`;
+          });
+          content += `<text x="218" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E293B">${cfg.material || 'Batang Tembaga (Konduktor)'}</text>`;
+          break;
+        }
+
+        case 'bimetal': {
+          content += `<rect x="65" y="75" width="24" height="70" fill="#334155" rx="3"/>`;
+          content += `<path d="M 89 98 Q 200 98 315 55" fill="none" stroke="#DC2626" stroke-width="7"/>`;
+          content += `<path d="M 89 105 Q 200 105 315 62" fill="none" stroke="#2563EB" stroke-width="7"/>`;
+          content += `<text x="210" y="155" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F172A">Logam Atas (Koefisien Muai Lebih Besar)</text>`;
+          content += `<text x="210" y="173" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E40AF">Logam Bawah (Koefisien Muai Lebih Kecil)</text>`;
+          break;
+        }
+      }
+
+      return `<svg viewBox="0 0 420 220" class="mech-svg" role="img" aria-label="Diagram Mekanik">${defs}${content}</svg>`;
+    }
+
+    /**
+     * 3. 8 SUB-TESTS METADATA, INSTRUCTIONS & INTERACTIVE EXAMPLES
+     * Exact distribution: 9, 9, 9, 8, 9, 8, 8, 8 = 68 questions total.
+     */
+    const SUBTESTS_META = [
+      {
+        index: 0,
+        number: 1,
+        shortTitle: 'Hukum Katrol',
+        fullTitle: 'Sub-Tes 1: Hukum Katrol (Pulley System)',
+        categoryKey: 'Hukum Katrol',
+        standardCount: 9,
+        principle: 'Sub-tes ini mengukur pemahaman Anda mengenai keuntungan mekanis pada katrol tetap, katrol bebas (bergerak), serta sistem takel (block and tackle). Perhatikan jumlah segmen tali yang secara langsung menopang beban bergerak.',
+        rules: [
+          'Katrol tetap tunggal hanya mengubah arah gaya (Keuntungan Mekanis = 1).',
+          'Hitung banyaknya tali vertikal yang menahan blok katrol bergerak untuk menentukan pembagi beban.',
+          'Semakin kecil gaya tarik yang dibutuhkan, semakin panjang tali yang harus ditarik.'
+        ],
+        sample: {
+          svg: { type: 'pulley_single', strands: 2, weightLabel: 'W = 200 N', forceLabel: 'F = ?' },
+          question: 'Sebuah beban 200 N diangkat menggunakan sistem katrol dengan 2 segmen tali penopang (1 katrol tetap + 1 katrol bebas). Berapa gaya tarik minimum F yang dibutuhkan?',
+          options: ['200 N', '100 N', '50 N'],
+          answer: 1,
+          explanation: 'Karena beban ditopang oleh 2 segmen tali, keuntungan mekanis sistem = 2. Maka gaya tarik F = 200 N / 2 = 100 N.'
+        }
+      },
+      {
+        index: 1,
+        number: 2,
+        shortTitle: 'Sistem Roda Gigi',
+        fullTitle: 'Sub-Tes 2: Sistem Roda Gigi (Gear System)',
+        categoryKey: 'Sistem Roda Gigi',
+        standardCount: 9,
+        principle: 'Sub-tes ini menguji penalaran terhadap arah putaran, rasio jumlah gigi, kecepatan sudut (RPM), serta perubahan torsi pada rangkaian roda gigi yang bertautan langsung.',
+        rules: [
+          'Dua roda gigi yang bertautan luar selalu berputar berlawanan arah.',
+          'Roda gigi yang jumlah giginya lebih sedikit berputar lebih cepat (RPM lebih besar).',
+          'Roda gigi perantara (idler) membalik arah putaran tanpa mengubah rasio akhir.'
+        ],
+        sample: {
+          svg: {
+            type: 'gears',
+            gears: [
+              { x: 115, y: 105, r: 36, label: 'A', teeth: '20T', dir: 'cw' },
+              { x: 185, y: 105, r: 32, label: 'B', teeth: '18T', dir: null },
+              { x: 255, y: 105, r: 36, label: 'C', teeth: '20T', dir: null }
+            ],
+            caption: 'Roda gigi A diputar searah jarum jam'
+          },
+          question: 'Jika roda gigi A diputar searah jarum jam, ke arah manakah roda gigi C berputar?',
+          options: ['Searah jarum jam', 'Berlawanan arah jarum jam', 'Terkunci dan diam'],
+          answer: 0,
+          explanation: 'Roda A (searah) memutar B (berlawanan), lalu B memutar C kembali searah jarum jam.'
+        }
+      },
+      {
+        index: 2,
+        number: 3,
+        shortTitle: 'Tuas & Pengungkit',
+        fullTitle: 'Sub-Tes 3: Tuas & Pengungkit (Levers & Fulcrum)',
+        categoryKey: 'Tuas & Pengungkit',
+        standardCount: 9,
+        principle: 'Sub-tes ini mengukur analisis momen gaya (torsi) dan titik tumpu (fulcrum) pada berbagai alat pengungkit mekanis seperti linggis, kunci pas, tang, dan jungkat-jungkit.',
+        rules: [
+          'Syarat kesetimbangan tuas: Beban × Lengan Beban = Kuasa × Lengan Kuasa.',
+          'Semakin jauh jarak gaya dari titik tumpu (lengan kuasa panjang), semakin ringan gaya yang diperlukan.',
+          'Perhatikan satuan jarak pada sisi kiri dan kanan titik tumpu.'
+        ],
+        sample: {
+          svg: { type: 'lever', fulcrumX: 150, leftLabel: '100 kg', rightLabel: 'F = ?', dLeft: '1 m', dRight: '2 m' },
+          question: 'Beban 100 kg berjarak 1 m dari titik tumpu. Berapa gaya F yang dibutuhkan di ujung lengan kanan yang berjarak 2 m agar batang seimbang?',
+          options: ['100 kgf', '50 kgf', '25 kgf'],
+          answer: 1,
+          explanation: '100 kg × 1 m = F × 2 m → F = 100 / 2 = 50 kgf.'
+        }
+      },
+      {
+        index: 3,
+        number: 4,
+        shortTitle: 'Keseimbangan Beban',
+        fullTitle: 'Sub-Tes 4: Keseimbangan Beban & Pusat Gravitasi',
+        categoryKey: 'Keseimbangan Beban',
+        standardCount: 8,
+        principle: 'Sub-tes ini menguji pemahaman Anda tentang titik pusat gravitasi (Center of Gravity), stabilitas struktur, serta distribusi gaya reaksi pada penyangga balok atau jembatan.',
+        rules: [
+          'Benda paling stabil apabila memiliki bidang alas lebar dan titik pusat gravitasi (CG) yang rendah.',
+          'Benda mulai terguling jika garis vertikal titik CG jatuh di luar batas alasnya.',
+          'Tumpuan yang lebih dekat dengan beban akan menanggung porsi gaya reaksi lebih besar.'
+        ],
+        sample: {
+          svg: {
+            type: 'stability',
+            items: [
+              { label: 'Posisi A', w: 32, h: 115, tilt: 14, cgRatio: 0.45 },
+              { label: 'Posisi B', w: 80, h: 52, tilt: 0, cgRatio: 0.55 }
+            ]
+          },
+          question: 'Dari kedua silinder bermassa sama di atas, manakah yang memiliki tingkat kestabilan paling tinggi terhadap guncangan?',
+          options: ['Posisi A (berdiri tegak sempit)', 'Posisi B (alas lebar dan rendah)', 'Keduanya sama stabil'],
+          answer: 1,
+          explanation: 'Posisi B memiliki luas alas jauh lebih lebar dan titik CG lebih dekat ke lantai sehingga jauh lebih sulit terguling.'
+        }
+      },
+      {
+        index: 4,
+        number: 5,
+        shortTitle: 'Tekanan Fluida',
+        fullTitle: 'Sub-Tes 5: Tekanan Fluida & Hidrolik (Fluid & Hydraulics)',
+        categoryKey: 'Tekanan Fluida',
+        standardCount: 9,
+        principle: 'Sub-tes ini mengevaluasi pemahaman hukum Pascal pada dongkrak/rem hidrolik, tekanan hidrostatis berdasarkan kedalaman, serta hukum Bernoulli pada aliran pipa menyempit.',
+        rules: [
+          'Hukum Pascal: Tekanan diteruskan sama besar ke segala arah (F₁/A₁ = F₂/A₂).',
+          'Tekanan hidrostatis semakin besar pada titik yang semakin dalam dari permukaan cairan.',
+          'Pada pipa menyempit (Efek Venturi), kecepatan aliran naik dan tekanan statis turun.'
+        ],
+        sample: {
+          svg: { type: 'hydraulic', f1: 'F₁ = 20 N (A₁ = 5 cm²)', a2: 'Luas A₂ = 25 cm²', w2: 'W₂ = ?' },
+          question: 'Jika gaya 20 N ditekan pada piston kecil (5 cm²), berapa gaya angkat yang dihasilkan pada piston besar (25 cm²)?',
+          options: ['20 N', '50 N', '100 N'],
+          answer: 2,
+          explanation: 'F₂ = F₁ × (A₂ / A₁) = 20 N × (25 / 5) = 20 × 5 = 100 N.'
+        }
+      },
+      {
+        index: 5,
+        number: 6,
+        shortTitle: 'Arah Putaran & Belt',
+        fullTitle: 'Sub-Tes 6: Arah Putaran & Sabuk Penggerak (Belt Drive)',
+        categoryKey: 'Arah Putaran & Belt',
+        standardCount: 8,
+        principle: 'Sub-tes ini menguji analisis transmisi daya menggunakan sabuk terbuka (open belt), sabuk menyilang (crossed belt), serta perbandingan diameter puli terhadap kecepatan putar.',
+        rules: [
+          'Sabuk terbuka (open belt) membuat kedua puli berputar ke arah yang sama.',
+          'Sabuk menyilang (crossed belt) membalikkan arah putaran puli kedua.',
+          'Puli berdiameter kecil berputar lebih cepat (RPM lebih tinggi) daripada puli berdiameter besar.'
+        ],
+        sample: {
+          svg: { type: 'belt', crossed: true, r1: 38, r2: 38, label1: 'Puli A', label2: 'Puli B' },
+          question: 'Dua puli dihubungkan dengan sabuk menyilang (crossed belt). Jika puli A berputar searah jarum jam, ke arah mana puli B berputar?',
+          options: ['Searah jarum jam', 'Berlawanan arah jarum jam', 'Tidak bergerak'],
+          answer: 1,
+          explanation: 'Konfigurasi sabuk menyilang membalikkan arah gerakan sabuk pada puli kedua sehingga berputar berlawanan arah jarum jam.'
+        }
+      },
+      {
+        index: 6,
+        number: 7,
+        shortTitle: 'Gravitasi & Gesekan',
+        fullTitle: 'Sub-Tes 7: Gaya Gravitasi, Bidang Miring & Gesekan',
+        categoryKey: 'Gravitasi & Gesekan',
+        standardCount: 8,
+        principle: 'Sub-tes ini menguji daya nalar terhadap percepatan gravitasi, hukum inersia (kelembaman), keuntungan bidang miring, gesekan statis vs kinetis, serta ayunan bandul.',
+        rules: [
+          'Gesekan statis (saat benda diam) selalu lebih besar daripada gesekan kinetis (saat meluncur).',
+          'Benda yang berputar melingkar akan melesat lurus (tangensial) jika ikatannya terputus.',
+          'Periode ayunan bandul dipengaruhi oleh panjang tali, bukan berat bandul.'
+        ],
+        sample: {
+          svg: { type: 'inclined', boxLabel: 'Beban', height: '1,5 m', caption: 'Memindahkan beban memakai papan bidang miring' },
+          question: 'Apa keuntungan mekanis utama menggunakan bidang miring landai untuk menaikkan drum berat ke atas truk?',
+          options: ['Gaya dorong lebih kecil dibanding mengangkat lurus vertikal', 'Menghilangkan gaya gravitasi bumi', 'Memperpendek jarak tempuh beban'],
+          answer: 0,
+          explanation: 'Bidang miring membagi komponen gaya berat sehingga gaya dorong yang dibutuhkan menjadi jauh lebih kecil.'
+        }
+      },
+      {
+        index: 7,
+        number: 8,
+        shortTitle: 'Perpindahan Panas',
+        fullTitle: 'Sub-Tes 8: Perpindahan Panas & Pemuaian Termal',
+        categoryKey: 'Perpindahan Panas',
+        standardCount: 8,
+        principle: 'Sub-tes terakhir ini menguji pemahaman konduksi, konveksi, radiasi termal, perbedaan koefisien muai logam (bimetal), serta aplikasi pendinginan komponen mesin.',
+        rules: [
+          'Panas merambat secara konduksi dari bagian bersuhu tinggi ke bagian bersuhu rendah.',
+          'Keping bimetal yang dipanaskan selalu melengkung ke arah logam dengan koefisien muai lebih kecil.',
+          'Sirip pendingin (cooling fins) memperluas area pelepasan panas ke udara.'
+        ],
+        sample: {
+          svg: { type: 'heat_conduction', material: 'Batang Tembaga Dipanaskan di Ujung Kiri' },
+          question: 'Pada batang logam yang dipanaskan di ujung kiri, pin lilin manakah yang akan jatuh paling awal?',
+          options: ['Pin A (paling dekat sumber panas)', 'Pin B (di tengah)', 'Pin C (paling ujung kanan)'],
+          answer: 0,
+          explanation: 'Rambatan panas konduksi mencapai titik terdekat (Pin A) terlebih dahulu sehingga lilin pada Pin A meleleh paling awal.'
+        }
+      }
+    ];
+
+    /**
+     * 4. FULL 68-QUESTION BANK (Distributed 9, 9, 9, 8, 9, 8, 8, 8 = 68 Questions)
+     */
+    const QUESTION_BANK = [
+      // ==================== SUB-TES 1: HUKUM KATROL (9 Soal) ====================
+      {
+        id: 1,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_compare', labelA: 'Katrol Tetap (A)', movA: 0, wA: '50 kg', fA: 'F₁', labelB: 'Katrol Bebas (B)', movB: 1, wB: '50 kg', fB: 'F₂' },
+        question: 'Dua beban bermassa sama (50 kg) diangkat menggunakan sistem katrol A dan sistem katrol B. Sistem manakah yang membutuhkan gaya tarik lebih kecil?',
+        options: ['Sistem A', 'Sistem B', 'Keduanya membutuhkan gaya yang sama besar', 'Sistem A jika ditarik lebih cepat'],
+        answer: 1,
+        explanation: 'Sistem B menggunakan katrol bebas yang menopang beban dengan 2 segmen tali, sehingga keuntungan mekanisnya 2 (gaya tarik hanya setengah dari berat beban). Sistem A hanya mengubah arah gaya.'
+      },
+      {
+        id: 2,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_single', strands: 3, weightLabel: 'W = 300 N', forceLabel: 'F = ?' },
+        question: 'Sistem takel (katrol majemuk) di atas memiliki 3 tali penopang beban W = 300 N. Jika gesekan katrol diabaikan, berapa gaya tarik minimum F yang dibutuhkan untuk menahan beban tetap seimbang?',
+        options: ['300 N', '150 N', '100 N', '75 N'],
+        answer: 2,
+        explanation: 'Keuntungan mekanis katrol majemuk sama dengan jumlah segmen tali yang menopang katrol bergerak (3 tali). Maka F = 300 N / 3 = 100 N.'
+      },
+      {
+        id: 3,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_compare', labelA: 'Sistem A (1 Tali)', movA: 0, wA: '100 N', fA: 'F₁', labelB: 'Sistem B (4 Tali)', movB: 2, wB: '100 N', fB: 'F₂' },
+        question: 'Jika kedua beban ingin diangkat setinggi 1 meter dari lantai, panjang tali yang harus ditarik pada Sistem B dibandingkan Sistem A adalah...',
+        options: ['Sama panjang (1 meter)', '2 kali lebih panjang (2 meter)', '4 kali lebih panjang (4 meter)', '4 kali lebih pendek (0,25 meter)'],
+        answer: 2,
+        explanation: 'Hukum kekekalan usaha mekanik: karena gaya yang dibutuhkan Sistem B adalah 1/4 kali Sistem A, maka panjang tarikan tali harus 4 kali lipat (4 meter) untuk menaikkan beban setinggi 1 meter.'
+      },
+      {
+        id: 4,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_single', strands: 4, weightLabel: 'W = 800 N', forceLabel: 'F = ?' },
+        question: 'Sebuah mesin blok seberat 800 N diangkat menggunakan chain block dengan 4 lilitan rantai penopang. Berapa gaya tarik F yang diperlukan operator?',
+        options: ['800 N', '400 N', '200 N', '100 N'],
+        answer: 2,
+        explanation: 'Dengan 4 segmen rantai penopang beban, keuntungan mekanis = 4. Gaya tarik F = 800 N / 4 = 200 N.'
+      },
+      {
+        id: 5,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_compare', labelA: 'Katrol A', movA: 0, wA: '80 kg', fA: 'F₁', labelB: 'Katrol B', movB: 0, wB: '80 kg', fB: 'F₂' },
+        question: 'Kedua operator menarik beban 80 kg menggunakan katrol tetap tunggal. Fungsi utama katrol tetap pada instalasi bengkel tersebut adalah...',
+        options: ['Mengurangi berat beban menjadi setengahnya', 'Mengubah arah gaya tarik agar lebih ergonomis', 'Melipatgandakan kecepatan naik beban', 'Menghilangkan gaya gravitasi bumi'],
+        answer: 1,
+        explanation: 'Katrol tetap tunggal memiliki keuntungan mekanis = 1. Fungsinya bukan memperkecil gaya, melainkan mengubah arah tarikan (menarik ke bawah dibantu berat tubuh jauh lebih mudah daripada mengangkat ke atas).'
+      },
+      {
+        id: 6,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_single', strands: 2, weightLabel: 'W = 240 N', forceLabel: 'F = ?' },
+        question: 'Pada sistem katrol dengan 2 tali penopang di atas, jika ujung tali F ditarik ke bawah sejauh 60 cm, berapa cm beban W akan terangkat ke atas?',
+        options: ['120 cm', '60 cm', '30 cm', '15 cm'],
+        answer: 2,
+        explanation: 'Karena beban ditopang oleh 2 sisi tali, setiap tali memendek 30 cm saat ujung tali ditarik 60 cm. Jadi beban naik sejauh 60 / 2 = 30 cm.'
+      },
+      {
+        id: 7,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_single', strands: 5, weightLabel: 'W = 1000 N', forceLabel: 'F = ?' },
+        question: 'Sistem takel 5 tali penopang digunakan untuk mengangkat pompa industri 1.000 N. Jika efisiensi katrol 100%, berapa gaya tarik F?',
+        options: ['500 N', '250 N', '200 N', '100 N'],
+        answer: 2,
+        explanation: 'F = W / jumlah tali penopang = 1000 N / 5 = 200 N.'
+      },
+      {
+        id: 8,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_compare', labelA: 'Sistem A (2 Tali)', movA: 1, wA: '60 kg', fA: 'F₁', labelB: 'Sistem B (4 Tali)', movB: 2, wB: '60 kg', fB: 'F₂' },
+        question: 'Untuk beban identik 60 kg, berapakah perbandingan besar gaya tarik F₁ pada Sistem A terhadap F₂ pada Sistem B?',
+        options: ['F₁ sama dengan F₂', 'F₁ dua kali lebih besar daripada F₂', 'F₁ setengah dari F₂', 'F₁ empat kali lebih besar daripada F₂'],
+        answer: 1,
+        explanation: 'F₁ = 60/2 = 30 kgf, sedangkan F₂ = 60/4 = 15 kgf. Jadi F₁ dua kali lebih besar dibandingkan F₂.'
+      },
+      {
+        id: 9,
+        category: 'Hukum Katrol',
+        svg: { type: 'pulley_single', strands: 4, weightLabel: 'W = 400 N', forceLabel: 'F = 120 N' },
+        question: 'Secara teoritis, takel 4 tali hanya butuh gaya 100 N untuk mengangkat beban 400 N. Namun pada praktik lapangan di atas, dibutuhkan gaya F = 120 N. Apa penyebab utamanya?',
+        options: ['Percepatan gravitasi bertambah', 'Adanya gesekan pada poros katrol dan kekakuan tali', 'Diameter roda katrol terlalu besar', 'Tali ditarik terlalu perlahan'],
+        answer: 1,
+        explanation: 'Dalam mekanika nyata, gaya tambahan 20 N digunakan untuk melawan gaya gesek pada bantalan (bearing) poros katrol serta hambatan tekukan tali/rantai.'
+      },
+
+      // ==================== SUB-TES 2: SISTEM RODA GIGI (9 Soal) ====================
+      {
+        id: 10,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 145, y: 105, r: 44, label: 'A', teeth: '24 Gigi', dir: 'cw' },
+            { x: 233, y: 105, r: 44, label: 'B', teeth: '24 Gigi', dir: null }
+          ],
+          caption: 'Roda gigi A diputar searah jarum jam'
+        },
+        question: 'Dua roda gigi A dan B bertautan langsung seperti gambar. Jika roda gigi A diputar searah jarum jam, ke arah mana roda gigi B berputar?',
+        options: ['Searah jarum jam', 'Berlawanan arah jarum jam', 'Bergerak maju-mundur', 'Tidak dapat berputar'],
+        answer: 1,
+        explanation: 'Dua roda gigi yang bertautan secara eksternal selalu berputar dengan arah yang saling berlawanan.'
+      },
+      {
+        id: 11,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 100, y: 105, r: 36, label: 'A', teeth: '20T', dir: 'cw' },
+            { x: 168, y: 105, r: 32, label: 'B', teeth: '18T', dir: null },
+            { x: 236, y: 105, r: 36, label: 'C', teeth: '20T', dir: null },
+            { x: 304, y: 105, r: 32, label: 'D', teeth: '18T', dir: null }
+          ],
+          caption: 'Rangkaian 4 roda gigi lurus'
+        },
+        question: 'Pada rangkaian 4 roda gigi di atas, jika roda gigi A diputar searah jarum jam, ke arah manakah roda gigi D berputar?',
+        options: ['Searah jarum jam', 'Berlawanan arah jarum jam', 'Terkunci karena jumlah gigi berbeda', 'Searah dengan roda gigi C'],
+        answer: 1,
+        explanation: 'A (searah) → B (berlawanan) → C (searah) → D (berlawanan arah jarum jam). Setiap penambahan 1 roda gigi membalikkan arah putaran.'
+      },
+      {
+        id: 12,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 140, y: 105, r: 52, label: 'A (Drive)', teeth: '40 Gigi', dir: 'cw' },
+            { x: 222, y: 105, r: 26, label: 'B (Driven)', teeth: '20 Gigi', dir: null }
+          ],
+          caption: 'Roda gigi A (40 gigi) menggerakkan roda gigi B (20 gigi)'
+        },
+        question: 'Roda gigi penggerak A memiliki 40 gigi dan memutar roda gigi B yang memiliki 20 gigi. Jika roda gigi A berputar 100 RPM, berapa kecepatan putar roda gigi B?',
+        options: ['50 RPM', '100 RPM', '200 RPM', '400 RPM'],
+        answer: 2,
+        explanation: 'Rasio kecepatan berbanding terbalik dengan jumlah gigi: RPM_B = RPM_A × (40 / 20) = 100 × 2 = 200 RPM.'
+      },
+      {
+        id: 13,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 140, y: 105, r: 26, label: 'A (Motor)', teeth: '15 Gigi', dir: 'cw' },
+            { x: 226, y: 105, r: 56, label: 'B (Beban)', teeth: '45 Gigi', dir: null }
+          ],
+          caption: 'Roda gigi kecil memutar roda gigi besar (Gear Reduction)'
+        },
+        question: 'Motor menggerakkan roda gigi kecil A (15 gigi) yang terhubung ke roda gigi besar B (45 gigi). Apa dampak utama konfigurasi reduksi gigi ini pada poros B?',
+        options: ['Kecepatan putar naik 3x, torsi turun 3x', 'Kecepatan putar turun menjadi 1/3x, torsi naik 3x', 'Kecepatan dan torsi keduanya naik 3x', 'Kecepatan dan torsi tetap sama'],
+        answer: 1,
+        explanation: 'Gear reduction menurunkan kecepatan putaran menjadi 15/45 = 1/3 kali semula, namun melipatgandakan momen puntir (torsi) hingga 3 kali lebih kuat.'
+      },
+      {
+        id: 14,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 115, y: 105, r: 38, label: 'A', teeth: '30T', dir: 'ccw' },
+            { x: 185, y: 105, r: 28, label: 'Idler', teeth: '20T', dir: null },
+            { x: 265, y: 105, r: 48, label: 'C', teeth: '40T', dir: null }
+          ],
+          caption: 'Roda gigi tengah (Idler) berada di antara A dan C'
+        },
+        question: 'Roda gigi A (30T) diputar berlawanan arah jarum jam. Apa fungsi utama roda gigi tengah (Idler 20T) terhadap roda gigi C (40T)?',
+        options: ['Mengubah rasio kecepatan akhir antara A dan C', 'Menyamakan arah putaran C agar sama dengan A', 'Mengurangi gesekan pada poros A', 'Meningkatkan torsi akhir hingga 20 kali lipat'],
+        answer: 1,
+        explanation: 'Roda gigi idler tidak memengaruhi rasio kecepatan antara gigi pertama dan terakhir (tetap 30:40), melainkan hanya berfungsi membalik arah putaran sehingga C berputar searah dengan A.'
+      },
+      {
+        id: 15,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 135, y: 105, r: 34, label: 'A', teeth: '12 Gigi', dir: 'cw' },
+            { x: 229, y: 105, r: 56, label: 'B', teeth: '36 Gigi', dir: null }
+          ],
+          caption: 'Roda gigi A (12 gigi) dan B (36 gigi)'
+        },
+        question: 'Berapa kali roda gigi A (12 gigi) harus berputar penuh agar roda gigi B (36 gigi) menyelesaikan tepat 1 putaran penuh?',
+        options: ['1 putaran', '2 putaran', '3 putaran', '4 putaran'],
+        answer: 2,
+        explanation: 'Karena gigi B berjumlah 36 dan gigi A berjumlah 12, dibutuhkan 36 / 12 = 3 putaran penuh pada roda gigi A untuk memutar roda gigi B sebanyak 1 kali.'
+      },
+      {
+        id: 16,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 135, y: 105, r: 35, label: 'X', teeth: '25T', dir: 'cw' },
+            { x: 205, y: 105, r: 35, label: 'Y', teeth: '25T', dir: null },
+            { x: 275, y: 105, r: 35, label: 'Z', teeth: '25T', dir: null }
+          ],
+          caption: 'Tiga roda gigi identik bertautan'
+        },
+        question: 'Jika roda gigi Z diinginkan berputar berlawanan arah jarum jam, ke arah manakah roda gigi X harus diputar?',
+        options: ['Searah jarum jam', 'Berlawanan arah jarum jam', 'Boleh ke arah mana saja', 'Tidak bisa diputar'],
+        answer: 1,
+        explanation: 'Karena jumlah roda gigi ganjil (3 buah), roda gigi pertama (X) dan terakhir (Z) selalu memiliki arah putaran yang sama. Jadi X harus diputar berlawanan arah jarum jam.'
+      },
+      {
+        id: 17,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 145, y: 105, r: 46, label: 'A', teeth: '30 Gigi', dir: 'cw' },
+            { x: 225, y: 105, r: 30, label: 'B', teeth: '15 Gigi', dir: null }
+          ],
+          caption: 'A (30 gigi) memutar B (15 gigi)'
+        },
+        question: 'Saat kedua roda gigi beroperasi, gigi manakah yang mengalami kontak gesekan paling sering dalam 1 menit?',
+        options: ['Setiap gigi pada roda A', 'Setiap gigi pada roda B', 'Keduanya mengalami frekuensi kontak yang sama', 'Tidak ada gigi yang bersentuhan'],
+        answer: 1,
+        explanation: 'Roda gigi B berputar 2 kali lebih cepat (RPM dua kali lipat) dibandingkan roda A, sehingga setiap gigi pada roda B bertautan dua kali lebih sering dalam selang waktu yang sama.'
+      },
+      {
+        id: 18,
+        category: 'Sistem Roda Gigi',
+        svg: {
+          type: 'gears',
+          gears: [
+            { x: 110, y: 105, r: 30, label: '1', teeth: '10T', dir: 'cw' },
+            { x: 180, y: 105, r: 36, label: '2', teeth: '20T', dir: null },
+            { x: 266, y: 105, r: 46, label: '3', teeth: '40T', dir: null }
+          ],
+          caption: 'Transmisi bertingkat 10T → 20T → 40T'
+        },
+        question: 'Jika roda gigi 1 (10T) berputar pada 800 RPM, berapakah kecepatan putaran roda gigi 3 (40T)?',
+        options: ['3.200 RPM', '400 RPM', '200 RPM', '100 RPM'],
+        answer: 2,
+        explanation: 'Rasio total dari gigi 1 ke gigi 3 adalah 10 : 40 = 1 : 4. Maka RPM roda 3 = 800 / 4 = 200 RPM.'
+      },
+
+      // ==================== SUB-TES 3: TUAS & PENGUNGKIT (9 Soal) ====================
+      {
+        id: 19,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 140, leftLabel: 'Batu 200 kg', rightLabel: 'F = ?', dLeft: '0,5 m', dRight: '2,0 m' },
+        question: 'Seorang mekanik menggunakan linggis untuk mengangkat batu 200 kg. Jika jarak batu ke titik tumpu 0,5 m dan lengan kuasa 2,0 m, berapa gaya minimum F yang diperlukan?',
+        options: ['200 kgf', '100 kgf', '50 kgf', '25 kgf'],
+        answer: 2,
+        explanation: 'Prinsip kesetimbangan momen gaya (torsi): W × L_beban = F × L_kuasa → 200 × 0,5 = F × 2,0 → 100 = 2F → F = 50 kgf.'
+      },
+      {
+        id: 20,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 210, leftLabel: '40 kg', rightLabel: 'W = ?', dLeft: '1,5 m', dRight: '1,5 m', rightIsWeight: true },
+        question: 'Batang jungkat-jungkit berada pada titik tumpu tepat di tengah (1,5 m di kiri dan 1,5 m di kanan). Agar batang seimbang horizontal, berapa massa beban W di sisi kanan?',
+        options: ['20 kg', '40 kg', '60 kg', '80 kg'],
+        answer: 1,
+        explanation: 'Karena panjang kedua lengan sama (1,5 m), maka massa beban di sisi kanan harus sama dengan sisi kiri, yaitu 40 kg.'
+      },
+      {
+        id: 21,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 160, leftLabel: '60 kg', rightLabel: 'W = ?', dLeft: '1 m', dRight: '2 m', rightIsWeight: true },
+        question: 'Beban 60 kg diletakkan 1 meter di sebelah kiri titik tumpu. Di sisi kanan yang berjarak 2 meter dari titik tumpu, berapa beban W yang diperlukan agar batang seimbang?',
+        options: ['120 kg', '60 kg', '30 kg', '15 kg'],
+        answer: 2,
+        explanation: 'Momen kiri = Momen kanan → 60 kg × 1 m = W × 2 m → W = 60 / 2 = 30 kg.'
+      },
+      {
+        id: 22,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 250, leftLabel: 'Beban W', rightLabel: 'Kuasa F', dLeft: '2,5 m', dRight: '1,0 m' },
+        question: 'Perhatikan posisi titik tumpu pada tuas di atas (lengan beban 2,5 m lebih panjang dari lengan kuasa 1,0 m). Apa akibatnya jika gaya F ditekan ke bawah?',
+        options: ['Gaya F yang dibutuhkan lebih kecil dari berat beban W', 'Gaya F yang dibutuhkan 2,5 kali lebih besar dari berat beban W', 'Beban W tidak mungkin terangkat', 'Keuntungan mekanis tuas bernilai 2,5'],
+        answer: 1,
+        explanation: 'Karena lengan kuasa lebih pendek daripada lengan beban (1 m vs 2,5 m), keuntungan mekanisnya < 1, sehingga gaya F harus 2,5 kali lebih besar dari beban W.'
+      },
+      {
+        id: 23,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 130, leftLabel: 'Baut Macet', rightLabel: 'Kunci Pas', dLeft: '0,05 m', dRight: '0,50 m' },
+        question: 'Sebuah kunci pas sepanjang 50 cm digunakan untuk melonggarkan baut berkarat (jari-jari pusat 5 cm). Jika mekanik menyambung pipa besi sehingga panjang total lengan menjadi 100 cm dengan gaya tarik yang sama, apa yang terjadi pada torsi?',
+        options: ['Torsi berkurang setengahnya', 'Torsi tetap sama', 'Torsi menjadi dua kali lipat lebih besar', 'Torsi menjadi empat kali lipat'],
+        answer: 2,
+        explanation: 'Torsi (Momen Gaya) = Gaya × Jarak Lengan (τ = F × r). Memperpanjang lengan dari 50 cm menjadi 100 cm melipatgandakan torsi sebesar 2 kali lipat.'
+      },
+      {
+        id: 24,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 185, leftLabel: '80 N', rightLabel: '40 N', dLeft: '1,2 m', dRight: '2,4 m', rightIsWeight: true },
+        question: 'Pada gambar di atas, beban 80 N berada 1,2 m di kiri tumpuan, dan beban 40 N berada 2,4 m di kanan tumpuan. Bagaimana kondisi batang tersebut?',
+        options: ['Miring ke kiri', 'Miring ke kanan', 'Seimbang horizontal', 'Berputar terus-menerus'],
+        answer: 2,
+        explanation: 'Momen kiri = 80 N × 1,2 m = 96 Nm. Momen kanan = 40 N × 2,4 m = 96 Nm. Karena torsi kiri dan kanan sama besar, batang dalam kondisi seimbang.'
+      },
+      {
+        id: 25,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 150, leftLabel: 'Kawat Baja', rightLabel: 'Gagang Tang', dLeft: '2 cm', dRight: '18 cm' },
+        question: 'Tang potong (diagonal plier) bekerja berdasarkan prinsip tuas kelas pertama. Jika jarak rahang potong ke engsel 2 cm dan panjang gagang 18 cm, berapa gaya potong yang dihasilkan saat gagang diremas dengan gaya 50 N?',
+        options: ['50 N', '90 N', '450 N', '900 N'],
+        answer: 2,
+        explanation: 'Keuntungan mekanis = L_gagang / L_rahang = 18 / 2 = 9. Gaya potong = 9 × 50 N = 450 N.'
+      },
+      {
+        id: 26,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 210, leftLabel: '50 kg', rightLabel: '60 kg', dLeft: '2 m', dRight: '2 m', rightIsWeight: true },
+        question: 'Beban 50 kg di kiri dan 60 kg di kanan berjarak sama (2 m) dari titik tumpu. Ke arah mana titik tumpu harus digeser agar tuas menjadi seimbang?',
+        options: ['Digeser mendekati beban 50 kg (ke kiri)', 'Digeser mendekati beban 60 kg (ke kanan)', 'Tidak perlu digeser', 'Dinaikkan ke atas'],
+        answer: 1,
+        explanation: 'Agar momen gaya seimbang, beban yang lebih berat (60 kg) membutuhkan lengan yang lebih pendek, sehingga titik tumpu harus digeser ke kanan mendekati beban 60 kg.'
+      },
+      {
+        id: 27,
+        category: 'Tuas & Pengungkit',
+        svg: { type: 'lever', fulcrumX: 135, leftLabel: 'Beban 300 N', rightLabel: 'F = 100 N', dLeft: '1 m', dRight: 'L = ?' },
+        question: 'Berapa panjang minimum lengan kuasa L di sisi kanan agar gaya F = 100 N mampu mengangkat beban 300 N yang berjarak 1 meter di kiri titik tumpu?',
+        options: ['1 meter', '2 meter', '3 meter', '4 meter'],
+        answer: 2,
+        explanation: '300 N × 1 m = 100 N × L → L = 300 / 100 = 3 meter.'
+      },
+
+      // ==================== SUB-TES 4: KESEIMBANGAN BEBAN (8 Soal) ====================
+      {
+        id: 28,
+        category: 'Keseimbangan Beban',
+        svg: {
+          type: 'stability',
+          items: [
+            { label: 'Benda A', w: 32, h: 120, tilt: 14, cgRatio: 0.45 },
+            { label: 'Benda B', w: 84, h: 52, tilt: 0, cgRatio: 0.55 },
+            { label: 'Benda C', w: 48, h: 95, tilt: 6, cgRatio: 0.5 }
+          ]
+        },
+        question: 'Tiga buah tangki besi diletakkan di atas lantai truk yang bergerak. Tangki manakah yang paling stabil dan paling sulit terguling?',
+        options: ['Benda A', 'Benda B', 'Benda C', 'Ketiganya sama stabil'],
+        answer: 1,
+        explanation: 'Stabilitas benda dipengaruhi oleh luas bidang alas dan rendahnya titik pusat gravitasi (CG). Benda B memiliki alas paling lebar dan titik CG paling rendah sehingga paling stabil.'
+      },
+      {
+        id: 29,
+        category: 'Keseimbangan Beban',
+        svg: { type: 'bridge_load', loadX: 130, loadLabel: '600 kg', caption: 'Beban 600 kg diletakkan lebih dekat ke Penyangga A' },
+        question: 'Sebuah balok jembatan ditopang oleh Penyangga A di kiri dan Penyangga B di kanan. Jika mesin seberat 600 kg diletakkan lebih dekat ke Penyangga A, bagaimana distribusi bebannya?',
+        options: ['Penyangga A menopang beban lebih besar dari Penyangga B', 'Penyangga B menopang beban lebih besar dari Penyangga A', 'Kedua penyangga menopang tepat 300 kg', 'Penyangga B tidak menopang beban sama sekali'],
+        answer: 0,
+        explanation: 'Semakin dekat posisi beban ke suatu tumpuan, semakin besar gaya reaksi yang harus ditanggung oleh tumpuan tersebut.'
+      },
+      {
+        id: 30,
+        category: 'Keseimbangan Beban',
+        svg: {
+          type: 'stability',
+          items: [
+            { label: 'Posisi 1', w: 36, h: 115, tilt: 22, cgRatio: 0.45 },
+            { label: 'Posisi 2', w: 66, h: 75, tilt: 8, cgRatio: 0.5 }
+          ]
+        },
+        question: 'Kapan sebuah benda miring mulai terguling secara alami akibat gaya gravitasi?',
+        options: ['Saat sudut kemiringan mencapai 10 derajat', 'Saat garis vertikal dari titik pusat gravitasi (CG) jatuh di luar bidang alasnya', 'Saat berat benda melebihi 100 kg', 'Saat permukaan lantai sangat licin'],
+        answer: 1,
+        explanation: 'Secara mekanika, benda akan terguling begitu proyeksi vertikal titik berat (CG) melewati batas tepi tumpuan/alasnya sehingga menciptakan torsi guling.'
+      },
+      {
+        id: 31,
+        category: 'Keseimbangan Beban',
+        svg: { type: 'bridge_load', loadX: 210, loadLabel: '1000 kg', caption: 'Beban 1000 kg tepat di tengah jembatan simetris' },
+        question: 'Beban 1.000 kg diletakkan tepat di titik tengah jembatan simetris (berat jembatan diabaikan). Berapa beban yang ditahan masing-masing penyangga A dan B?',
+        options: ['A = 1000 kg, B = 0 kg', 'A = 750 kg, B = 250 kg', 'A = 500 kg, B = 500 kg', 'A = 250 kg, B = 750 kg'],
+        answer: 2,
+        explanation: 'Karena posisi beban simetris tepat di tengah bentang antara A dan B, beban terbagi merata masing-masing 50% (500 kg).'
+      },
+      {
+        id: 32,
+        category: 'Keseimbangan Beban',
+        svg: {
+          type: 'stability',
+          items: [
+            { label: 'Truk Kosong', w: 68, h: 58, tilt: 0, cgRatio: 0.65 },
+            { label: 'Muatan Atas', w: 68, h: 112, tilt: 10, cgRatio: 0.35 }
+          ]
+        },
+        question: 'Mengapa menumpuk muatan berat di bagian paling atas rak forklift sangat berbahaya saat berbelok?',
+        options: ['Menurunkan titik pusat gravitasi', 'Menaikkan titik pusat gravitasi sehingga mudah terguling', 'Mengurangi gesekan ban dengan aspal', 'Membuat mesin forklift lebih boros'],
+        answer: 1,
+        explanation: 'Muatan berat di posisi tinggi menaikkan titik pusat gravitasi (CG) kendaraan secara drastis, memperkecil sudut kritis guling saat terkena gaya sentrifugal di tikungan.'
+      },
+      {
+        id: 33,
+        category: 'Keseimbangan Beban',
+        svg: { type: 'bridge_load', loadX: 305, loadLabel: '800 kg', caption: 'Beban 800 kg berada pada jarak 3/4 dari Penyangga A' },
+        question: 'Pada bentang jembatan dengan panjang L, beban 800 kg ditempatkan pada jarak 3/4 L dari Penyangga A (atau 1/4 L dari Penyangga B). Berapa beban yang ditanggung Penyangga B?',
+        options: ['200 kg', '400 kg', '600 kg', '800 kg'],
+        answer: 2,
+        explanation: 'Momen terhadap A: R_B × L = 800 kg × (3/4 L) → R_B = 600 kg. Sedangkan Penyangga A menahan sisanya (200 kg).'
+      },
+      {
+        id: 34,
+        category: 'Keseimbangan Beban',
+        svg: {
+          type: 'stability',
+          items: [
+            { label: 'Kerucut Tegak', w: 76, h: 90, tilt: 0, cgRatio: 0.72 },
+            { label: 'Silinder', w: 60, h: 90, tilt: 0, cgRatio: 0.5 },
+            { label: 'Kerucut Terbalik', w: 30, h: 90, tilt: 12, cgRatio: 0.28 }
+          ]
+        },
+        question: 'Manakah dari ketiga bentuk geometri pejal dengan tinggi dan massa yang sama di atas yang memiliki keseimbangan paling stabil?',
+        options: ['Kerucut Tegak', 'Silinder', 'Kerucut Terbalik', 'Semua memiliki stabilitas yang identik'],
+        answer: 0,
+        explanation: 'Kerucut tegak memiliki alas paling luas sekaligus titik pusat gravitasi paling rendah (1/4 tinggi dari alas), menjadikannya paling stabil.'
+      },
+      {
+        id: 35,
+        category: 'Keseimbangan Beban',
+        svg: { type: 'lever', fulcrumX: 210, leftLabel: 'Counterweight', rightLabel: 'Boom Crane', dLeft: '2 m', dRight: '6 m', rightIsWeight: true },
+        question: 'Apa fungsi utama blok beton penyeimbang (counterweight) di bagian belakang tower crane?',
+        options: ['Menambah kecepatan putar kabin operator', 'Menyeimbangkan momen guling yang dihasilkan beban pada lengan boom', 'Menahan crane agar tidak terbawa angin dari samping', 'Sebagai cadangan pemberat pondasi bawah'],
+        answer: 1,
+        explanation: 'Counterweight menciptakan momen gaya berlawanan untuk mengimbangi torsi besar dari beban di ujung boom yang panjang sehingga crane tetap seimbang.'
+      },
+
+      // ==================== SUB-TES 5: TEKANAN FLUIDA / HIDROLIK (9 Soal) ====================
+      {
+        id: 36,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydraulic', f1: 'F₁ = 50 N (A₁ = 10 cm²)', a2: 'Luas Penampang A₂ = 100 cm²', w2: 'W₂ = ?' },
+        question: 'Berdasarkan Hukum Pascal pada dongkrak hidrolik di atas, jika gaya F₁ = 50 N ditekan pada piston kecil (A₁ = 10 cm²), berapa beban maksimum W₂ yang dapat diangkat piston besar (A₂ = 100 cm²)?',
+        options: ['50 N', '250 N', '500 N', '5.000 N'],
+        answer: 2,
+        explanation: 'Hukum Pascal: F₁ / A₁ = F₂ / A₂ → 50 / 10 = W₂ / 100 → W₂ = 5 × 100 = 500 N.'
+      },
+      {
+        id: 37,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydrostatic', sub: 'holes', showStreams: false },
+        question: 'Tangki air memiliki tiga lubang bocor A, B, dan C pada ketinggian berbeda. Lubang manakah yang akan memancarkan air paling jauh ke arah mendatar?',
+        options: ['Lubang A', 'Lubang B', 'Lubang C', 'Ketiganya memancar sama jauh'],
+        answer: 2,
+        explanation: 'Tekanan hidrostatis berbanding lurus dengan kedalaman fluida (P = ρ · g · h). Lubang C paling dalam sehingga memiliki tekanan dan kecepatan pancaran terbesar.'
+      },
+      {
+        id: 38,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydrostatic', sub: 'vessels' },
+        question: 'Tiga tabung A, B, dan C dengan bentuk dan diameter berbeda saling terhubung di bagian bawah dan diisi air hingga diam. Di titik dasar manakah tekanan hidrostatisnya paling besar?',
+        options: ['Dasar tabung A (sempit)', 'Dasar tabung B (miring)', 'Dasar tabung C (lebar)', 'Sama besar di dasar ketiga tabung'],
+        answer: 3,
+        explanation: 'Tekanan hidrostatis hanya bergantung pada kedalaman vertikal dan massa jenis cairan, tidak bergantung pada bentuk maupun luas penampang wadah (Paradoks Hidrostatis).'
+      },
+      {
+        id: 39,
+        category: 'Tekanan Fluida',
+        svg: { type: 'venturi' },
+        question: 'Air mengalir melewati pipa horizontal yang menyempit di bagian tengah (Pipa B). Bagaimana perbandingan kecepatan aliran dan tekanan fluida di Pipa B dibandingkan Pipa A?',
+        options: ['Kecepatan lebih lambat, tekanan lebih tinggi', 'Kecepatan lebih cepat, tekanan lebih rendah', 'Kecepatan dan tekanan keduanya lebih tinggi', 'Kecepatan dan tekanan tidak berubah'],
+        answer: 1,
+        explanation: 'Menurut Asas Kontinuitas dan Hukum Bernoulli (Efek Venturi), pada penampang pipa yang menyempit, kecepatan aliran fluida meningkat drastis sehingga tekanan statisnya menurun.'
+      },
+      {
+        id: 40,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydraulic', f1: 'Dorong 20 cm (A₁ = 5 cm²)', a2: 'Piston Besar (A₂ = 50 cm²)', w2: 'Naik = ?' },
+        question: 'Pada sistem rem/dongkrak hidrolik dengan rasio luas penampang 1 : 10, jika piston kecil ditekan turun sejauh 20 cm, berapa cm piston besar akan terangkat naik?',
+        options: ['200 cm', '20 cm', '2 cm', '0,5 cm'],
+        answer: 2,
+        explanation: 'Volume fluida yang dipindahkan harus sama (A₁ · h₁ = A₂ · h₂). Karena luas A₂ 10 kali lebih besar, kenaikan piston hanya 20 cm / 10 = 2 cm.'
+      },
+      {
+        id: 41,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydraulic', f1: 'Terjebak Gelembung Udara', a2: 'Sistem Rem Hidrolik', w2: 'Pedal Rem' },
+        question: 'Mengapa masuknya gelembung udara ke dalam saluran minyak rem hidrolik (masuk angin) menyebabkan rem terasa "blong" atau empuk saat diinjak?',
+        options: ['Udara membekukan minyak rem', 'Udara bersifat kompresibel (dapat dimampatkan), sedangkan cairan tidak kompresibel', 'Udara memperbesar diameter pipa rem', 'Minyak rem menguap seluruhnya'],
+        answer: 1,
+        explanation: 'Fluida cair (oli hidrolik) hampir tidak dapat dimampatkan sehingga meneruskan tekanan secara instan. Gas/udara mudah terkompresi sehingga energi injakan pedal habis untuk memampatkan gelembung udara.'
+      },
+      {
+        id: 42,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydrostatic', sub: 'vessels' },
+        question: 'Sebuah kapal tanker bermuatan penuh berlayar dari air laut (massa jenis lebih tinggi) memasuki muara sungai air tawar (massa jenis lebih rendah). Apa yang terjadi pada posisi lambung kapal?',
+        options: ['Kapal terangkat naik lebih tinggi', 'Kapal tenggelam sedikit lebih dalam ke dalam air', 'Posisi kapal tidak berubah sama sekali', 'Kapal otomatis miring ke kiri'],
+        answer: 1,
+        explanation: 'Gaya apung Archimedes F_a = ρ_fluida · g · V_celup. Karena massa jenis air tawar lebih kecil dari air laut, kapal membutuhkan volume tercelup yang lebih besar untuk menahan berat yang sama.'
+      },
+      {
+        id: 43,
+        category: 'Tekanan Fluida',
+        svg: { type: 'hydraulic', f1: 'F₁ = 100 N (d₁ = 2 cm)', a2: 'Diameter d₂ = 6 cm', w2: 'F₂ = ?' },
+        question: 'Jika diameter piston besar (6 cm) adalah 3 kali diameter piston kecil (2 cm), berapa kali lipat gaya dorong yang dihasilkan piston besar?',
+        options: ['3 kali lipat (300 N)', '6 kali lipat (600 N)', '9 kali lipat (900 N)', '12 kali lipat (1.200 N)'],
+        answer: 2,
+        explanation: 'Luas lingkaran sebanding dengan kuadrat diameter (A ∝ d²). Jika diameter 3 kali lebih besar, maka luas penampang 3² = 9 kali lebih besar, sehingga gaya menjadi 9 × 100 N = 900 N.'
+      },
+      {
+        id: 44,
+        category: 'Tekanan Fluida',
+        svg: { type: 'venturi' },
+        question: 'Prinsip kerja karburator mesin bensin atau spray gun (alat semprot cat) yang menyedot cairan naik ke dalam aliran udara cepat memanfaatkan hukum fisika...',
+        options: ['Hukum Pascal', 'Hukum Bernoulli', 'Hukum Hooke', 'Hukum Coulomb'],
+        answer: 1,
+        explanation: 'Hukum Bernoulli menjelaskan bahwa aliran udara berkecepatan tinggi di nosel menciptakan area bertekanan rendah yang menyedot cairan/bahan bakar dari tabung bawah.'
+      },
+
+      // ==================== SUB-TES 6: ARAH PUTARAN & BELT (8 Soal) ====================
+      {
+        id: 45,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: false, r1: 42, r2: 26, label1: 'Puli A (Motor)', label2: 'Puli B (Kipas)' },
+        question: 'Puli penggerak A dihubungkan ke puli B menggunakan sabuk terbuka (open belt) dan diputar searah jarum jam. Bagaimana arah dan kecepatan putar puli B yang berdiameter lebih kecil?',
+        options: ['Searah jarum jam dan lebih cepat dari A', 'Searah jarum jam dan lebih lambat dari A', 'Berlawanan jarum jam dan lebih cepat dari A', 'Berlawanan jarum jam dan lebih lambat dari A'],
+        answer: 0,
+        explanation: 'Sabuk terbuka menghasilkan arah putaran yang sama. Karena diameter puli B lebih kecil dari A, kecepatan sudut (RPM) puli B akan lebih tinggi.'
+      },
+      {
+        id: 46,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: true, r1: 36, r2: 36, label1: 'Puli A', label2: 'Puli B' },
+        question: 'Dua puli berdiameter sama dihubungkan dengan sabuk menyilang (crossed belt). Jika puli A berputar searah jarum jam, bagaimana putaran puli B?',
+        options: ['Searah jarum jam dengan RPM sama', 'Berlawanan arah jarum jam dengan RPM sama', 'Berlawanan arah jarum jam dengan RPM setengahnya', 'Berhenti berputar karena sabuk macet'],
+        answer: 1,
+        explanation: 'Konfigurasi sabuk menyilang membalikkan arah putaran puli yang digerakkan. Karena diameter kedua puli sama, kecepatan putar (RPM) keduanya identik.'
+      },
+      {
+        id: 47,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: false, r1: 24, r2: 48, label1: 'Puli Motor (10 cm)', label2: 'Puli Kompresor (20 cm)' },
+        question: 'Motor listrik memutar puli berdiameter 10 cm pada kecepatan 1.500 RPM yang dihubungkan ke puli kompresor berdiameter 20 cm. Berapa kecepatan putar puli kompresor?',
+        options: ['3.000 RPM', '1.500 RPM', '750 RPM', '375 RPM'],
+        answer: 2,
+        explanation: 'RPM₂ = RPM₁ × (D₁ / D₂) = 1.500 × (10 / 20) = 750 RPM.'
+      },
+      {
+        id: 48,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: false, r1: 42, r2: 24, label1: 'Puli Besar', label2: 'Puli Kecil' },
+        question: 'Pada sistem transmisi V-belt dengan satu puli besar dan satu puli kecil, di puli manakah risiko selip sabuk (belt slip) paling sering terjadi saat beban berat?',
+        options: ['Pada puli besar karena kelilingnya panjang', 'Pada puli kecil karena sudut kontak (arc of contact) sabuk lebih kecil', 'Sama besar di kedua puli', 'Tidak pernah terjadi selip pada V-belt'],
+        answer: 1,
+        explanation: 'Puli kecil memiliki sudut lilitan/kontak sabuk yang lebih sempit sehingga luas bidang geseknya lebih kecil dan paling rentan mengalami selip.'
+      },
+      {
+        id: 49,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: true, r1: 44, r2: 22, label1: 'Puli A (D = 40 cm)', label2: 'Puli B (D = 20 cm)' },
+        question: 'Jika titik di tepi luar puli A bergerak dengan kecepatan linear 4 m/s, berapakah kecepatan gerak sabuk yang menghubungkan puli A dan puli B (asumsi tanpa selip)?',
+        options: ['2 m/s', '4 m/s', '8 m/s', '16 m/s'],
+        answer: 1,
+        explanation: 'Kecepatan linear sabuk di seluruh lintasan adalah seragam dan sama dengan kecepatan tangensial tepi kedua puli, yaitu 4 m/s.'
+      },
+      {
+        id: 50,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: false, r1: 35, r2: 35, label1: 'Drive Pulley', label2: 'Driven Pulley' },
+        question: 'Apa fungsi utama pemasangan idler tensioner (puli penegang) pada sisi kendor (slack side) sistem transmisi sabuk?',
+        options: ['Membalik arah putaran poros', 'Menjaga ketegangan sabuk dan memperbesar sudut kontak pada puli', 'Mendinginkan suhu sabuk dengan gesekan', 'Mengurangi kecepatan motor'],
+        answer: 1,
+        explanation: 'Tensioner mencegah sabuk mengendur/melompat dan meningkatkan sudut pelukan (wrap angle) sabuk pada puli sehingga daya cengkeram optimal.'
+      },
+      {
+        id: 51,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: false, r1: 28, r2: 42, label1: 'Sprocket Depan (14T)', label2: 'Sprocket Belakang (42T)' },
+        question: 'Pada sistem rantai dan sproket, sproket depan memiliki 14 mata gigi dan sproket belakang memiliki 42 mata gigi. Jika sproket depan berputar searah jarum jam, ke arah mana sproket belakang berputar?',
+        options: ['Searah jarum jam (3 kali lebih lambat)', 'Berlawanan arah jarum jam (3 kali lebih lambat)', 'Searah jarum jam (3 kali lebih cepat)', 'Berlawanan arah jarum jam (3 kali lebih cepat)'],
+        answer: 0,
+        explanation: 'Transmisi rantai bekerja seperti sabuk terbuka: arah putarannya sama (searah jarum jam), dan karena gigi belakang 3x lebih banyak (42/14), kecepatannya 3x lebih lambat.'
+      },
+      {
+        id: 52,
+        category: 'Arah Putaran & Belt',
+        svg: { type: 'belt', crossed: true, r1: 38, r2: 38, label1: 'Puli 1', label2: 'Puli 2' },
+        question: 'Apa kelemahan mekanis utama dari penggunaan sabuk datar menyilang (crossed belt) pada kecepatan putar tinggi?',
+        options: ['Sabuk tidak bisa meneruskan daya', 'Terjadi gesekan dan keausan pada titik persilangan sabuk di tengah', 'Arah putaran menjadi tidak menentu', 'Membutuhkan pelumas oli di permukaan sabuk'],
+        answer: 1,
+        explanation: 'Pada titik persilangan di tengah, kedua sisi sabuk saling bergesekan secara terus-menerus sehingga mempercepat keausan dan panas jika dioperasikan pada kecepatan tinggi.'
+      },
+
+      // ==================== SUB-TES 7: GRAVITASI & GESEKAN (8 Soal) ====================
+      {
+        id: 53,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'pendulum_centrifugal' },
+        question: 'Sebuah bola besi diikat tali dan diputar dalam lintasan lingkaran vertikal. Jika tali putus tepat saat bola berada di titik paling bawah (seperti gambar), ke arah manakah bola akan melesat?',
+        options: ['Lurus mendatar ke kanan (Arah A)', 'Lurus vertikal ke atas (Arah B)', 'Jatuh lurus ke bawah (Arah C)', 'Melingkar ke kiri'],
+        answer: 0,
+        explanation: 'Sesuai Hukum I Newton (Inersia), saat gaya sentripetal (tali) hilang, benda bergerak lurus mengikuti arah kecepatan tangensial sesaatnya (arah A), lalu melengkung turun akibat gravitasi.'
+      },
+      {
+        id: 54,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'inclined', boxLabel: '50 kg', height: '1,5 m', caption: 'Memindahkan peti 50 kg ke bak truk setinggi 1,5 m' },
+        question: 'Untuk menaikkan peti 50 kg ke atas truk setinggi 1,5 m, digunakan papan bidang miring sepanjang 3 m dibandingkan mengangkat lurus ke atas. Apa keuntungan penggunaan bidang miring tersebut?',
+        options: ['Total energi/usaha yang dikeluarkan menjadi setengahnya', 'Gaya dorong yang dibutuhkan menjadi lebih kecil dibanding mengangkat langsung', 'Peti bergerak lebih cepat sampai ke atas', 'Menghilangkan gaya gesek sepenuhnya'],
+        answer: 1,
+        explanation: 'Bidang miring memperkecil gaya yang diperlukan untuk melawan gravitasi (F = W · h/s), meskipun jarak tempuhnya menjadi lebih panjang.'
+      },
+      {
+        id: 55,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'inclined', boxLabel: 'Baja', height: '2 m', caption: 'Gesekan statis vs gesekan kinetis' },
+        question: 'Seorang teknisi mendorong peti mesin berat di lantai bengkel. Mengapa gaya dorong awal untuk mulai menggerakkan peti terasa lebih berat dibandingkan gaya untuk menjaganya tetap meluncur?',
+        options: ['Massa peti berkurang saat bergerak', 'Koefisien gesek statis lebih besar daripada koefisien gesek kinetis', 'Gravitasi bumi melemah saat benda bergerak', 'Udara di depan peti membantu menarik peti'],
+        answer: 1,
+        explanation: 'Gesekan statis (saat benda diam) selalu lebih besar daripada gesekan kinetis (saat benda sudah meluncur), sehingga gaya awal yang dibutuhkan lebih besar.'
+      },
+      {
+        id: 56,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'inclined', boxLabel: 'Roda', height: '3 m', caption: 'Mengganti gesekan luncur menjadi gesekan gelinding' },
+        question: 'Apa tujuan pemasangan bantalan peluru (ball bearing) pada poros mesin yang berputar?',
+        options: ['Menambah berat poros agar stabil', 'Mengubah gesekan luncur (sliding friction) menjadi gesekan gelinding (rolling friction) yang jauh lebih kecil', 'Meningkatkan suhu kerja poros', 'Menahan poros agar tidak berputar terlalu cepat'],
+        answer: 1,
+        explanation: 'Gesekan gelinding (rolling friction) jauh lebih kecil dibandingkan gesekan luncur, sehingga mengurangi keausan komponen dan kehilangan energi panas.'
+      },
+      {
+        id: 57,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'pendulum_centrifugal' },
+        question: 'Di dalam ruang hampa udara (tanpa hambatan udara), sebuah palu besi 2 kg dan sebuah bulu ayam dijatuhkan bersamaan dari ketinggian yang sama. Manakah yang menyentuh dasar lebih dulu?',
+        options: ['Palu besi 2 kg', 'Bulu ayam', 'Keduanya menyentuh dasar pada waktu yang bersamaan', 'Keduanya melayang tidak jatuh'],
+        answer: 2,
+        explanation: 'Dalam ruang hampa tanpa hambatan udara, percepatan gravitasi (g ≈ 9,8 m/s²) bekerja sama besar pada semua benda tanpa memandang massanya.'
+      },
+      {
+        id: 58,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'inclined', boxLabel: 'Kotak', height: '2 m', caption: 'Pengaruh luas permukaan kontak terhadap gaya gesek' },
+        question: 'Sebuah balok besi berbentuk persegi panjang ditarik di atas meja datar dengan sisi lebarnya, lalu dibalik dan ditarik dengan sisi sempitnya. Bagaimana besar gaya geseknya?',
+        options: ['Lebih besar saat sisi lebar menyentuh meja', 'Lebih besar saat sisi sempit menyentuh meja', 'Relatif sama besar karena massa dan jenis permukaan tidak berubah', 'Nol saat ditarik dengan sisi sempit'],
+        answer: 2,
+        explanation: 'Secara hukum gesekan klasik (f = μ · N), gaya gesek hanya bergantung pada koefisien kekasaran permukaan (μ) dan gaya normal (berat benda), bukan luas bidang sentuh.'
+      },
+      {
+        id: 59,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'pendulum_centrifugal' },
+        question: 'Sebuah bandul jam berayun terlalu lambat (waktu tertinggal). Langkah mekanis apa yang harus dilakukan pada posisi pemberat bandul untuk mempercepat ayunannya?',
+        options: ['Menggeser pemberat bandul ke bawah (memperpanjang tali)', 'Menggeser pemberat bandul ke atas (memperpendek panjang efektif lengan)', 'Menambah berat bandul menjadi 2 kali lipat', 'Memperlebar sudut ayunan bandul'],
+        answer: 1,
+        explanation: 'Periode ayunan bandul T = 2π√(L/g). Memperpendek panjang lengan L akan memperkecil periode T, sehingga frekuensi ayunan menjadi lebih cepat.'
+      },
+      {
+        id: 60,
+        category: 'Gravitasi & Gesekan',
+        svg: { type: 'inclined', boxLabel: 'M', height: '4 m', caption: 'Mobil bergerak menanjak dan menikung tajam' },
+        question: 'Saat mobil melaju kencang di tikungan datar, penumpang di dalam kabin merasa terdorong ke arah luar tikungan. Fenomena ini disebabkan oleh...',
+        options: ['Gaya magnet bumi', 'Inersia (kelembaman) tubuh yang cenderung mempertahankan gerak lurus', 'Tekanan udara dari jendela', 'Gaya gravitasi yang berbalik arah'],
+        answer: 1,
+        explanation: 'Tubuh penumpang memiliki kelembaman (inersia) untuk terus bergerak lurus, sementara mobil berbelok ke dalam akibat gaya sentripetal ban, sehingga penumpang terasa terdorong ke luar.'
+      },
+
+      // ==================== SUB-TES 8: PERPINDAHAN PANAS (8 Soal) ====================
+      {
+        id: 61,
+        category: 'Perpindahan Panas',
+        svg: { type: 'heat_conduction', material: 'Batang Logam Dipanaskan di Ujung Kiri' },
+        question: 'Tiga buah pin logam A, B, dan C ditempelkan menggunakan lilin pada batang tembaga yang dipanaskan di ujung kiri. Urutan jatuhnya pin dari yang paling cepat adalah...',
+        options: ['C, lalu B, lalu A', 'A, lalu B, lalu C', 'Ketiganya jatuh bersamaan', 'B jatuh paling dulu'],
+        answer: 1,
+        explanation: 'Panas merambat secara konduksi melalui batang tembaga dari bagian bersuhu tinggi (kiri) ke suhu rendah (kanan), sehingga lilin pada Pin A meleleh paling awal.'
+      },
+      {
+        id: 62,
+        category: 'Perpindahan Panas',
+        svg: { type: 'bimetal' },
+        question: 'Keping bimetal terdiri dari dua pelat logam berbeda yang direkatkan (koefisien muai logam atas lebih besar daripada logam bawah). Saat dipanaskan, ke arah mana keping akan melengkung?',
+        options: ['Melengkung ke arah logam yang koefisien muainya lebih kecil (ke bawah)', 'Melengkung ke arah logam yang koefisien muainya lebih besar (ke atas)', 'Tetap lurus memanjang', 'Menyusut menjadi lebih pendek'],
+        answer: 0,
+        explanation: 'Logam bagian atas memuai lebih panjang daripada logam bagian bawah, sehingga memaksa keping melengkung ke arah logam yang lebih pendek (koefisien muai lebih kecil).'
+      },
+      {
+        id: 63,
+        category: 'Perpindahan Panas',
+        svg: { type: 'heat_conduction', material: 'Perbandingan Konduktivitas: Tembaga vs Baja vs Kayu' },
+        question: 'Tiga batang identik terbuat dari tembaga, baja, dan kayu dipanaskan dengan nyala api yang sama. Ujung batang manakah yang paling cepat terasa panas?',
+        options: ['Kayu', 'Baja', 'Tembaga', 'Ketiganya sama cepat'],
+        answer: 2,
+        explanation: 'Tembaga memiliki konduktivitas termal paling tinggi di antara ketiganya (jauh di atas baja dan kayu yang merupakan isolator).'
+      },
+      {
+        id: 64,
+        category: 'Perpindahan Panas',
+        svg: { type: 'bimetal' },
+        question: 'Sebuah mur baja terpasang sangat macet pada baut baja. Teknik pemanasan manakah yang paling efektif untuk melonggarkannya?',
+        options: ['Mendinginkan mur dengan es batu saja', 'Memanaskan bagian mur luar secara cepat agar mur memuai lebih dulu sebelum baut', 'Memanaskan ujung baut bagian dalam saja', 'Merendam keduanya dalam air dingin'],
+        answer: 1,
+        explanation: 'Memanaskan mur bagian luar secara cepat membuat lubang mur memuai melebar sebelum panas merambat ke baut di dalamnya, sehingga celah tercipta dan mur mudah dibuka.'
+      },
+      {
+        id: 65,
+        category: 'Perpindahan Panas',
+        svg: { type: 'heat_conduction', material: 'Radiator & Sirip Pendingin Mesin (Cooling Fins)' },
+        question: 'Mengapa blok silinder motor berpendingin udara dan radiator mesin dilengkapi banyak sirip-sirip tipis (cooling fins)?',
+        options: ['Untuk mengurangi berat total mesin', 'Untuk memperluas permukaan kontak pelepasan panas ke udara secara konveksi', 'Untuk menyimpan cadangan panas mesin', 'Untuk meredam getaran suara knalpot'],
+        answer: 1,
+        explanation: 'Laju perpindahan panas konveksi dan radiasi berbanding lurus dengan luas permukaan kontak dengan udara. Sirip tipis memperbesar luas permukaan secara signifikan.'
+      },
+      {
+        id: 66,
+        category: 'Perpindahan Panas',
+        svg: { type: 'bimetal' },
+        question: 'Mengapa pada sambungan rel kereta api atau jembatan baja selalu diberikan celah pemuaian (expansion joint)?',
+        options: ['Untuk mengurangi biaya pemakaian baja', 'Memberi ruang saat baja memuai di siang hari yang panas agar tidak melengkung (buckling)', 'Agar air hujan mudah mengalir ke bawah', 'Sebagai penanda jarak bagi teknisi perawatan'],
+        answer: 1,
+        explanation: 'Logam memuai saat suhu lingkungan naik. Tanpa celah muai, tegangan tekan internal akan membuat rel atau struktur jembatan melengkung/patah.'
+      },
+      {
+        id: 67,
+        category: 'Perpindahan Panas',
+        svg: { type: 'heat_conduction', material: 'Tangki Penyimpanan Bahan Bakar di Area Terbuka' },
+        question: 'Tangki penyimpanan bahan bakar dan tabung gas di area terbuka umumnya dicat warna putih atau perak mengilap. Apa alasan termodinamika di balik pemilihan warna tersebut?',
+        options: ['Agar mudah terlihat dari kejauhan saja', 'Permukaan putih/mengilap memantulkan radiasi panas matahari sehingga suhu tangki tetap rendah', 'Warna putih mempercepat penguapan cairan di dalam tangki', 'Cat warna gelap tidak bisa menempel pada baja'],
+        answer: 1,
+        explanation: 'Warna cerah dan permukaan reflektif memiliki daya serap radiasi termal (emisivitas/absorptivitas) yang sangat rendah, sehingga mengurangi pemanasan isi tangki akibat sinar matahari.'
+      },
+      {
+        id: 68,
+        category: 'Perpindahan Panas',
+        svg: { type: 'bimetal' },
+        question: 'Pada setrika listrik otomatis dan sakelar pemutus beban lebih (thermal overload relay) motor listrik, komponen utama yang memutus arus saat suhu berlebih bekerja berdasarkan prinsip...',
+        options: ['Perubahan tekanan fluida', 'Pembengkokan keping bimetal akibat pemuaian termal', 'Gaya sentrifugal pegas', 'Perubahan medan magnet permanen'],
+        answer: 1,
+        explanation: 'Thermal overload relay dan termostat memanfaatkan perbedaan koefisien muai dua logam pada keping bimetal yang melengkung saat panas hingga memutus kontak sakelar.'
+      }
+    ];
+
+    /**
+     * 5. APPLICATION STATE MANAGEMENT
+     */
+    const STATE = {
+      token: '',
+      candidate: {
+        name: '',
+        id: '',
+        position: '',
+        plant: '',
+        education: ''
+      },
+      mode: 'standard',         // 'standard' (68) or 'quick' (24)
+      subtests: [],             // Array of 8 subtest objects, each containing its own questions array
+      activeSubtestIdx: 0,      // 0 to 7
+      activeQuestionIdxInSub: 0,// Index within current subtest's questions
+      answers: {},              // Global map: { [questionId]: optionIndex }
+      flagged: {},              // Global map: { [questionId]: true }
+      completedSubtests: {},    // { [subtestIdx]: true }
+      totalSeconds: 1800,
+      remainingSeconds: 1800,
+      timerStarted: false,
+      timerInterval: null,
+      startTime: null,
+      endTime: null
+    };
+
+    /**
+     * 6. TAHAP 1: TOKEN GATE HANDLERS
+     */
+    function fillDemoToken(tokenStr) {
+      const input = document.getElementById('accessTokenInput');
+      input.value = tokenStr;
+      document.getElementById('tokenErrorBox').classList.add('hidden');
+      input.focus();
+    }
+
+    document.getElementById('tokenForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('accessTokenInput').value.trim().toUpperCase();
+      const errBox = document.getElementById('tokenErrorBox');
+      const errText = document.getElementById('tokenErrorText');
+      const btn = document.getElementById('validateTokenBtn');
+      const btnText = document.getElementById('validateBtnText');
+
+      if (!inputVal) {
+        errText.textContent = 'Mohon masukkan kode Token Akses sebelum melanjutkan.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // Brief verification animation
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btnText.textContent = 'Memverifikasi Token...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btnText.textContent = 'Verifikasi & Lanjutkan';
+
+        if (!VALID_TOKENS.includes(inputVal)) {
+          errText.textContent = `Token "${inputVal}" tidak terdaftar atau sudah kedaluwarsa. Periksa kembali kode token dari penguji.`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        STATE.token = inputVal;
+        document.getElementById('verifiedTokenBadge').textContent = inputVal;
+        document.getElementById('tokenView').classList.add('hidden');
+        document.getElementById('registrationView').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 450);
+    });
+
+    function backToTokenGate() {
+      document.getElementById('registrationView').classList.add('hidden');
+      document.getElementById('tokenView').classList.remove('hidden');
+    }
+
+    /**
+     * 7. TAHAP 2: CANDIDATE REGISTRATION HANDLERS
+     */
+    function updateModeCards() {
+      const mode = document.querySelector('input[name="testMode"]:checked').value;
+      const stdCard = document.getElementById('modeCardStandard');
+      const quickCard = document.getElementById('modeCardQuick');
+      if (mode === 'standard') {
+        stdCard.className = 'relative flex items-start p-4 rounded-xl border-2 border-blue-600 bg-blue-50/50 cursor-pointer transition';
+        quickCard.className = 'relative flex items-start p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition';
+      } else {
+        quickCard.className = 'relative flex items-start p-4 rounded-xl border-2 border-blue-600 bg-blue-50/50 cursor-pointer transition';
+        stdCard.className = 'relative flex items-start p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition';
+      }
+    }
+
+    function buildSubtestsStructure(mode) {
+      return SUBTESTS_META.map(meta => {
+        const pool = QUESTION_BANK.filter(q => q.category === meta.categoryKey);
+        const questions = mode === 'standard' ? pool : pool.slice(0, 3); // 68 total vs 24 (3x8)
+        return {
+          ...meta,
+          questions
+        };
+      });
+    }
+
+    document.getElementById('candidateForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('candidateName').value.trim();
+      const id = document.getElementById('candidateId').value.trim();
+      const position = document.getElementById('candidatePosition').value;
+      const plant = document.getElementById('candidatePlant').value;
+      const education = document.getElementById('candidateEducation').value;
+      const mode = document.querySelector('input[name="testMode"]:checked').value;
+      const errBox = document.getElementById('regErrorMsg');
+
+      if (!name || !id || !position || !plant || !education) {
+        errBox.textContent = 'Mohon lengkapi seluruh kolom data diri kandidat sebelum melanjutkan ke instruksi sub-tes.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      STATE.candidate = { name, id, position, plant, education };
+      STATE.mode = mode;
+      STATE.subtests = buildSubtestsStructure(mode);
+      STATE.activeSubtestIdx = 0;
+      STATE.activeQuestionIdxInSub = 0;
+      STATE.answers = {};
+      STATE.flagged = {};
+      STATE.completedSubtests = {};
+      STATE.totalSeconds = mode === 'standard' ? 30 * 60 : 10 * 60;
+      STATE.remainingSeconds = STATE.totalSeconds;
+      STATE.timerStarted = false;
+      STATE.startTime = null;
+
+      openSubtestInstruction(0);
+    });
+
+    /**
+     * 8. TAHAP 3: PER-SUBTEST INSTRUCTION SCREEN
+     */
+    function openSubtestInstruction(subtestIdx) {
+      STATE.activeSubtestIdx = subtestIdx;
+      const sub = STATE.subtests[subtestIdx];
+
+      document.getElementById('registrationView').classList.add('hidden');
+      document.getElementById('testView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('subtestInstructionView').classList.remove('hidden');
+
+      document.getElementById('instHeaderCandidate').textContent =
+        `${STATE.candidate.name} • ${STATE.candidate.position} (${STATE.candidate.plant})`;
+      document.getElementById('instStepBadge').textContent = `Sub-Tes ${sub.number} dari 8`;
+
+      // Show running global timer if test already started
+      const timerBadge = document.getElementById('instGlobalTimerBadge');
+      if (STATE.timerStarted) {
+        timerBadge.classList.remove('hidden');
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+
+      // Render 8 Sub-Test Progress Pills
+      const completedCount = Object.keys(STATE.completedSubtests).length;
+      document.getElementById('instCompletedSummary').textContent = `${completedCount} dari 8 Sub-Tes Selesai`;
+
+      document.getElementById('subtestProgressDots').innerHTML = STATE.subtests.map((s, idx) => {
+        const isDone = !!STATE.completedSubtests[idx];
+        const isCurrent = idx === subtestIdx;
+        let cls = 'bg-slate-100 text-slate-500 border-slate-200';
+        if (isDone) cls = 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold';
+        else if (isCurrent) cls = 'bg-electric-600 text-white border-blue-700 font-bold ring-2 ring-blue-300';
+
+        return `
+          <div class="px-2 py-1.5 rounded-xl border text-center text-[11px] truncate ${cls}" title="${s.fullTitle}">
+            ${isDone ? '✓ ' : ''}${s.number}. ${s.shortTitle}
+          </div>
+        `;
+      }).join('');
+
+      // Fill Instruction Content
+      document.getElementById('instSubtestTag').textContent = `INSTRUKSI KHUSUS SUB-TES ${sub.number} DARI 8`;
+      document.getElementById('instSubtestTitle').textContent = sub.fullTitle;
+      document.getElementById('instQuestionCount').textContent = `${sub.questions.length} Soal`;
+
+      const estMins = STATE.mode === 'standard'
+        ? Math.max(3, Math.round((sub.questions.length / 68) * 30))
+        : 1;
+      document.getElementById('instEstTime').textContent = STATE.mode === 'standard' ? `~${estMins} Menit` : '~1-2 Menit';
+
+      document.getElementById('instPrincipleText').textContent = sub.principle;
+      document.getElementById('instRulesList').innerHTML = sub.rules.map(r => `<li>${r}</li>`).join('');
+
+      // Fill Interactive Sample for this Sub-Test
+      document.getElementById('instSampleSvg').innerHTML = renderTechnicalSVG(sub.sample.svg);
+      document.getElementById('instSampleQuestion').textContent = sub.sample.question;
+      const letters = ['A', 'B', 'C'];
+      document.getElementById('instSampleOptions').innerHTML = sub.sample.options.map((opt, idx) => `
+        <button type="button" onclick="checkSubtestSample(${idx})"
+          class="w-full text-left px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-blue-500 text-xs sm:text-sm font-medium text-slate-800 transition flex items-center gap-2.5 cursor-pointer">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-slate-700 shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      const fb = document.getElementById('instSampleFeedback');
+      fb.classList.add('hidden');
+
+      document.getElementById('startSubtestBtnLabel').textContent = `Mulai Sub-Tes ${sub.number}: ${sub.shortTitle}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkSubtestSample(chosenIdx) {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const fb = document.getElementById('instSampleFeedback');
+      const letters = ['A', 'B', 'C'];
+      fb.classList.remove('hidden');
+
+      if (chosenIdx === sub.sample.answer) {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>Tepat Sekali!</strong> ${sub.sample.explanation}`;
+      } else {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed border bg-amber-50 border-amber-200 text-amber-900';
+        fb.innerHTML = `<strong>Kurang tepat.</strong> Jawaban yang benar adalah <strong>${letters[sub.sample.answer]} (${sub.sample.options[sub.sample.answer]})</strong>. ${sub.sample.explanation}`;
+      }
+    }
+
+    /**
+     * 9. TAHAP 4: SUB-TEST WORKSPACE & GLOBAL TIMER
+     */
+    function startCurrentSubtest() {
+      if (!STATE.timerStarted) {
+        STATE.timerStarted = true;
+        STATE.startTime = Date.now();
+        startGlobalCountdownTimer();
+      }
+
+      STATE.activeQuestionIdxInSub = 0;
+
+      document.getElementById('subtestInstructionView').classList.add('hidden');
+      document.getElementById('testView').classList.remove('hidden');
+
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      document.getElementById('headerSubtestBadge').textContent = `Sub-Tes ${sub.number}/8 - ${sub.shortTitle}`;
+      document.getElementById('headerCandidateInfo').textContent =
+        `${STATE.candidate.name} • ${STATE.candidate.position} (${STATE.candidate.id})`;
+      document.getElementById('sidebarSubtestTitle').textContent = `Navigasi Sub-Tes ${sub.number}`;
+
+      renderSubtestQuestion();
+      updateSubtestProgressUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startGlobalCountdownTimer() {
+      if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+      updateTimerUI();
+
+      STATE.timerInterval = setInterval(() => {
+        STATE.remainingSeconds--;
+        updateTimerUI();
+
+        if (STATE.remainingSeconds <= 0) {
+          clearInterval(STATE.timerInterval);
+          showNotificationModal(
+            'Waktu Ujian Telah Habis',
+            'Batas waktu keseluruhan ujian telah berakhir. Sistem telah menyimpan seluruh jawaban Anda secara otomatis.',
+            () => finishEntireTest()
+          );
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(Math.max(0, STATE.remainingSeconds) / 60);
+      const secs = Math.max(0, STATE.remainingSeconds) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      document.getElementById('timerDisplay').textContent = formatted;
+      const instTimer = document.getElementById('instTimerText');
+      if (instTimer) instTimer.textContent = formatted;
+
+      const timerBox = document.getElementById('timerBox');
+      const timerIcon = document.getElementById('timerIcon');
+      if (STATE.remainingSeconds < 120) {
+        timerBox.classList.add('timer-critical');
+        timerIcon.classList.remove('text-blue-400');
+        timerIcon.classList.add('text-current');
+      } else {
+        timerBox.classList.remove('timer-critical');
+        timerIcon.classList.add('text-blue-400');
+        timerIcon.classList.remove('text-current');
+      }
+    }
+
+    function renderSubtestQuestion() {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const qIdx = STATE.activeQuestionIdxInSub;
+      const totalInSub = sub.questions.length;
+      const q = sub.questions[qIdx];
+
+      document.getElementById('qNumberBadge').textContent = `Soal ${qIdx + 1} dari ${totalInSub}`;
+      document.getElementById('qCategoryBadge').textContent = `Sub-Tes ${sub.number}: ${sub.shortTitle}`;
+      document.getElementById('svgDiagramContainer').innerHTML = renderTechnicalSVG(q.svg);
+      document.getElementById('questionText').textContent = `${qIdx + 1}. ${q.question}`;
+
+      // Flag button state
+      const isFlagged = !!STATE.flagged[q.id];
+      const flagBtn = document.getElementById('flagBtn');
+      const flagBtnText = document.getElementById('flagBtnText');
+      if (isFlagged) {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer';
+        flagBtnText.textContent = 'Ditandai Ragu-ragu';
+      } else {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer';
+        flagBtnText.textContent = 'Tandai Ragu-ragu';
+      }
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedOpt = STATE.answers[q.id];
+      document.getElementById('optionsContainer').innerHTML = q.options.map((optText, oIdx) => {
+        const isSelected = selectedOpt === oIdx;
+        const baseClass = isSelected
+          ? 'border-blue-600 bg-blue-50/80 ring-1 ring-blue-600'
+          : 'border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50';
+        const badgeClass = isSelected
+          ? 'bg-electric-600 text-white'
+          : 'bg-slate-100 text-slate-700 group-hover:bg-blue-100 group-hover:text-blue-700';
+
+        return `
+          <button type="button" onclick="selectSubtestOption(${oIdx})"
+            class="group w-full text-left p-3.5 sm:p-4 rounded-xl border ${baseClass} transition flex items-center gap-3.5 cursor-pointer">
+            <span class="w-8 h-8 rounded-lg ${badgeClass} flex items-center justify-center text-sm font-bold shrink-0 transition">
+              ${letters[oIdx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Prev / Next / Finish Sub-Test buttons
+      document.getElementById('prevBtn').disabled = qIdx === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const finishSubBtn = document.getElementById('finishSubtestBtn');
+      const finishSubBtnLabel = document.getElementById('finishSubtestBtnLabel');
+      const sidebarFinishBtn = document.getElementById('sidebarFinishSubtestBtn');
+
+      const isLastSubtest = STATE.activeSubtestIdx === STATE.subtests.length - 1;
+      const nextLabel = isLastSubtest
+        ? `Selesai Sub-Tes 8 & Lihat Hasil Evaluasi`
+        : `Selesai Sub-Tes ${sub.number} & Lanjut ke Instruksi Sub-Tes ${sub.number + 1}`;
+
+      finishSubBtnLabel.textContent = nextLabel;
+      sidebarFinishBtn.textContent = isLastSubtest ? 'Selesaikan Seluruh Tes' : `Lanjut ke Sub-Tes ${sub.number + 1} →`;
+
+      if (qIdx === totalInSub - 1) {
+        nextBtn.classList.add('hidden');
+        finishSubBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishSubBtn.classList.add('hidden');
+      }
+
+      renderSubtestGrid();
+    }
+
+    function selectSubtestOption(optIdx) {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const q = sub.questions[STATE.activeQuestionIdxInSub];
+      STATE.answers[q.id] = optIdx;
+      renderSubtestQuestion();
+      updateSubtestProgressUI();
+    }
+
+    function toggleFlagCurrent() {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const q = sub.questions[STATE.activeQuestionIdxInSub];
+      if (STATE.flagged[q.id]) {
+        delete STATE.flagged[q.id];
+      } else {
+        STATE.flagged[q.id] = true;
+      }
+      renderSubtestQuestion();
+    }
+
+    function navigateSubtestQuestion(delta) {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const next = STATE.activeQuestionIdxInSub + delta;
+      if (next >= 0 && next < sub.questions.length) {
+        STATE.activeQuestionIdxInSub = next;
+        renderSubtestQuestion();
+      }
+    }
+
+    function jumpToSubtestQuestion(idx) {
+      STATE.activeQuestionIdxInSub = idx;
+      renderSubtestQuestion();
+    }
+
+    function renderSubtestGrid() {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      document.getElementById('questionGrid').innerHTML = sub.questions.map((q, idx) => {
+        const isCurrent = idx === STATE.activeQuestionIdxInSub;
+        const isAnswered = STATE.answers[q.id] !== undefined;
+        const isFlagged = !!STATE.flagged[q.id];
+
+        let colorClass = 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200';
+        if (isFlagged) {
+          colorClass = 'bg-amber-400 text-slate-900 border border-amber-500 font-bold';
+        } else if (isAnswered) {
+          colorClass = 'bg-electric-600 text-white border border-blue-700 font-bold';
+        }
+
+        const activeRing = isCurrent ? 'ring-2 ring-offset-1 ring-navy-900 scale-105' : '';
+
+        return `
+          <button type="button" onclick="jumpToSubtestQuestion(${idx})"
+            class="h-9 rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${colorClass} ${activeRing}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateSubtestProgressUI() {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const subAnswered = sub.questions.filter(q => STATE.answers[q.id] !== undefined).length;
+      const totalAll = STATE.subtests.reduce((acc, s) => acc + s.questions.length, 0);
+      const totalAnsweredAll = Object.keys(STATE.answers).length;
+
+      document.getElementById('headerProgressText').textContent = `${subAnswered} / ${sub.questions.length} Terjawab`;
+      document.getElementById('sidebarProgressBadge').textContent = `${subAnswered} / ${sub.questions.length}`;
+      document.getElementById('sidebarOverallProgress').textContent = `Total Keseluruhan: ${totalAnsweredAll} / ${totalAll}`;
+    }
+
+    function confirmFinishSubtest() {
+      const sub = STATE.subtests[STATE.activeSubtestIdx];
+      const subAnswered = sub.questions.filter(q => STATE.answers[q.id] !== undefined).length;
+      const unanswered = sub.questions.length - subAnswered;
+      const subFlagged = sub.questions.filter(q => !!STATE.flagged[q.id]).length;
+      const isLastSubtest = STATE.activeSubtestIdx === STATE.subtests.length - 1;
+
+      let msg = `Pada Sub-Tes ${sub.number} (${sub.shortTitle}), Anda telah menjawab ${subAnswered} dari ${sub.questions.length} soal.`;
+      if (unanswered > 0) {
+        msg += ` Masih ada ${unanswered} soal belum dijawab.`;
+      }
+      if (subFlagged > 0) {
+        msg += ` Terdapat ${subFlagged} soal ditandai ragu-ragu.`;
+      }
+      msg += isLastSubtest
+        ? ' Setelah dikonfirmasi, seluruh rangkaian tes akan berakhir dan hasil evaluasi ditampilkan.'
+        : ` Setelah dikonfirmasi, Anda tidak dapat kembali ke Sub-Tes ${sub.number} dan akan masuk ke Instruksi Sub-Tes ${sub.number + 1}.`;
+
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = isLastSubtest
+        ? 'Konfirmasi Penyelesaian Seluruh Tes'
+        : `Selesaikan Sub-Tes ${sub.number}?`;
+      document.getElementById('modalMessage').textContent = msg;
+      document.getElementById('modalCancelBtn').classList.remove('hidden');
+      document.getElementById('modalConfirmBtn').textContent = isLastSubtest
+        ? 'Ya, Selesai & Kirim Semua'
+        : `Lanjut ke Sub-Tes ${sub.number + 1}`;
+
+      document.getElementById('modalCancelBtn').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+      document.getElementById('modalConfirmBtn').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        STATE.completedSubtests[STATE.activeSubtestIdx] = true;
+
+        if (isLastSubtest) {
+          finishEntireTest();
+        } else {
+          openSubtestInstruction(STATE.activeSubtestIdx + 1);
+        }
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function showNotificationModal(title, message, onClose) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalCancelBtn').classList.add('hidden');
+      document.getElementById('modalConfirmBtn').textContent = 'Lihat Hasil Evaluasi';
+
+      document.getElementById('modalConfirmBtn').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (onClose) onClose();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * 10. TAHAP 5: SCORING, HR DASHBOARD & CSV EXPORT
+     */
+    let LAST_REPORT_DATA = null;
+    let ACTIVE_REVIEW_STATUS = 'all';
+
+    function finishEntireTest() {
+      if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+      STATE.endTime = Date.now();
+
+      let totalQuestions = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const subtestResults = STATE.subtests.map(sub => {
+        let subCorrect = 0;
+        sub.questions.forEach(q => {
+          totalQuestions++;
+          const ans = STATE.answers[q.id];
+          if (ans === undefined) {
+            unansweredCount++;
+          } else if (ans === q.answer) {
+            correctCount++;
+            subCorrect++;
+          } else {
+            wrongCount++;
+          }
+        });
+        return {
+          number: sub.number,
+          shortTitle: sub.shortTitle,
+          fullTitle: sub.fullTitle,
+          total: sub.questions.length,
+          correct: subCorrect,
+          percentage: sub.questions.length > 0 ? Math.round((subCorrect / sub.questions.length) * 100) : 0
+        };
+      });
+
+      const elapsedSec = Math.min(
+        STATE.totalSeconds,
+        Math.max(1, Math.round((STATE.endTime - (STATE.startTime || STATE.endTime)) / 1000))
+      );
+      const accuracy = Math.round((correctCount / totalQuestions) * 1000) / 10;
+      const avgSecPerQ = Math.round(elapsedSec / totalQuestions);
+
+      let grade = {};
+      if (accuracy >= 80) {
+        grade = {
+          label: 'Sangat Direkomendasikan',
+          badgeClass: 'bg-emerald-50 border-emerald-300 text-emerald-800'
+        };
+      } else if (accuracy >= 65) {
+        grade = {
+          label: 'Direkomendasikan (Memenuhi Standar)',
+          badgeClass: 'bg-blue-50 border-blue-300 text-blue-800'
+        };
+      } else if (accuracy >= 50) {
+        grade = {
+          label: 'Dipertimbangkan (Perlu Tes Praktik/Wawancara)',
+          badgeClass: 'bg-amber-50 border-amber-300 text-amber-800'
+        };
+      } else {
+        grade = {
+          label: 'Tidak Direkomendasikan',
+          badgeClass: 'bg-red-50 border-red-300 text-red-800'
+        };
+      }
+
+      const dateStr = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      LAST_REPORT_DATA = {
+        token: STATE.token,
+        candidate: STATE.candidate,
+        dateStr,
+        totalQuestions,
+        correctCount,
+        wrongCount,
+        unansweredCount,
+        accuracy,
+        elapsedSec,
+        avgSecPerQ,
+        grade,
+        subtestResults
+      };
+
+      renderResultDashboard(LAST_REPORT_DATA);
+    }
+
+    function renderResultDashboard(data) {
+      document.getElementById('tokenView').classList.add('hidden');
+      document.getElementById('registrationView').classList.add('hidden');
+      document.getElementById('subtestInstructionView').classList.add('hidden');
+      document.getElementById('testView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      document.getElementById('resTokenUsed').textContent = `Token: ${data.token}`;
+      document.getElementById('resName').textContent = data.candidate.name;
+      document.getElementById('resId').textContent = data.candidate.id;
+      document.getElementById('resPosition').textContent = data.candidate.position;
+      document.getElementById('resPlant').textContent = data.candidate.plant;
+      document.getElementById('resEducation').textContent = data.candidate.education;
+      document.getElementById('resDate').textContent = data.dateStr;
+
+      const gradeBadge = document.getElementById('resGradeBadge');
+      gradeBadge.className = `px-5 py-4 rounded-2xl border text-left lg:text-right shrink-0 ${data.grade.badgeClass}`;
+      document.getElementById('resGradeText').textContent = data.grade.label;
+
+      document.getElementById('resScoreRatio').textContent = `${data.correctCount} / ${data.totalQuestions}`;
+      document.getElementById('resBreakdownCount').textContent = `${data.wrongCount} Salah • ${data.unansweredCount} Kosong`;
+      document.getElementById('resPercentage').textContent = `${data.accuracy}%`;
+
+      const mins = Math.floor(data.elapsedSec / 60);
+      const secs = data.elapsedSec % 60;
+      document.getElementById('resTimeTaken').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('resModeLabel').textContent = STATE.mode === 'standard' ? 'Mode Standar (68 Soal)' : 'Simulasi Cepat (24 Soal)';
+      document.getElementById('resAvgSpeed').textContent = `${data.avgSecPerQ} dtk`;
+
+      // Render 8 Sub-Test Competency Bars
+      document.getElementById('categoryBreakdownContainer').innerHTML = data.subtestResults.map(st => {
+        let barColor = 'bg-emerald-500';
+        if (st.percentage < 50) barColor = 'bg-red-500';
+        else if (st.percentage < 65) barColor = 'bg-amber-500';
+        else if (st.percentage < 80) barColor = 'bg-blue-600';
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-slate-800">Sub-Tes ${st.number}: ${st.shortTitle}</span>
+              <span class="font-semibold text-slate-600">${st.correct}/${st.total} Benar (${st.percentage}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${st.percentage}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Populate Review Sub-Test Dropdown
+      const subFilterSelect = document.getElementById('reviewSubtestFilter');
+      subFilterSelect.innerHTML = `<option value="all">Semua Sub-Tes (1 - 8)</option>` +
+        STATE.subtests.map((s, idx) => `<option value="${idx}">Sub-Tes ${s.number}: ${s.shortTitle}</option>`).join('');
+
+      document.getElementById('reviewListContainer').classList.add('hidden');
+      document.getElementById('toggleReviewBtnText').textContent = 'Lihat Pembahasan Lengkap';
+      ACTIVE_REVIEW_STATUS = 'all';
+      renderReviewItems();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAnswerReview() {
+      const container = document.getElementById('reviewListContainer');
+      const btnText = document.getElementById('toggleReviewBtnText');
+      if (container.classList.contains('hidden')) {
+        container.classList.remove('hidden');
+        btnText.textContent = 'Sembunyikan Pembahasan';
+      } else {
+        container.classList.add('hidden');
+        btnText.textContent = 'Lihat Pembahasan Lengkap';
+      }
+    }
+
+    function setReviewStatusFilter(status) {
+      ACTIVE_REVIEW_STATUS = status;
+      document.querySelectorAll('.review-status-btn').forEach(btn => {
+        if (btn.dataset.status === status) {
+          btn.className = 'review-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer';
+        } else {
+          btn.className = 'review-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer';
+        }
+      });
+      renderReviewItems();
+    }
+
+    function renderReviewItems() {
+      const selectedSubIdx = document.getElementById('reviewSubtestFilter').value;
+      const letters = ['A', 'B', 'C', 'D'];
+      const wrapper = document.getElementById('reviewItemsWrapper');
+      let htmlList = [];
+
+      STATE.subtests.forEach((sub, sIdx) => {
+        if (selectedSubIdx !== 'all' && Number(selectedSubIdx) !== sIdx) return;
+
+        sub.questions.forEach((q, qIdxInSub) => {
+          const userAns = STATE.answers[q.id];
+          const isCorrect = userAns === q.answer;
+
+          if (ACTIVE_REVIEW_STATUS === 'correct' && !isCorrect) return;
+          if (ACTIVE_REVIEW_STATUS === 'wrong' && isCorrect) return;
+
+          const statusBadge = isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Benar</span>'
+            : (userAns === undefined
+              ? '<span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-bold">Kosong</span>'
+              : '<span class="px-2.5 py-0.5 rounded-md bg-red-100 text-red-800 text-xs font-bold">Salah</span>');
+
+          const userAnsText = userAns !== undefined
+            ? `${letters[userAns]}. ${q.options[userAns]}`
+            : '<em>Tidak dijawab</em>';
+          const correctAnsText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+          htmlList.push(`
+            <div class="p-5 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-red-200 bg-red-50/20'} space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-navy-900">Sub-Tes ${sub.number} • Soal #${qIdxInSub + 1}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">${sub.shortTitle}</span>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-4 bg-white border border-slate-200 rounded-xl p-2 flex justify-center">
+                  ${renderTechnicalSVG(q.svg)}
+                </div>
+                <div class="md:col-span-8 space-y-2.5">
+                  <p class="text-sm font-semibold text-slate-900">${q.question}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                      <span class="text-slate-500 block">Jawaban Kandidat:</span>
+                      <strong class="${isCorrect ? 'text-emerald-700' : 'text-red-700'}">${userAnsText}</strong>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-emerald-200">
+                      <span class="text-slate-500 block">Kunci Jawaban:</span>
+                      <strong class="text-emerald-700">${correctAnsText}</strong>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-100 text-xs text-slate-700 leading-relaxed">
+                    <strong class="text-blue-900">Analisis Teknis:</strong> ${q.explanation}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+      });
+
+      wrapper.innerHTML = htmlList.length > 0
+        ? htmlList.join('')
+        : '<p class="text-sm text-slate-500 py-6 text-center">Tidak ada butir soal yang sesuai dengan filter pilihan.</p>';
+    }
+
+    function exportToCSV() {
+      if (!LAST_REPORT_DATA) return;
+      const d = LAST_REPORT_DATA;
+
+      const rows = [
+        ['LAPORAN EVALUASI PSIKOTES PENGERTIAN MEKANIK (TES C4 - ADAPTASI BMCT)'],
+        ['Token Ujian', d.token],
+        ['Nama Kandidat', d.candidate.name],
+        ['NIK / ID Kandidat', d.candidate.id],
+        ['Posisi yang Dilamar', d.candidate.position],
+        ['Plant / Lokasi Tes', d.candidate.plant],
+        ['Pendidikan Terakhir', d.candidate.education],
+        ['Tanggal & Waktu Selesai', d.dateStr],
+        ['Mode Pengujian', STATE.mode === 'standard' ? 'Mode Standar (68 Soal)' : 'Mode Simulasi Cepat (24 Soal)'],
+        ['Skor Total Benar', `${d.correctCount} dari ${d.totalQuestions}`],
+        ['Salah / Kosong', `${d.wrongCount} Salah / ${d.unansweredCount} Kosong`],
+        ['Persentase Akurasi', `${d.accuracy}%`],
+        ['Durasi Pengerjaan (detik)', d.elapsedSec],
+        ['Rekomendasi Rekrutmen HR', d.grade.label],
+        [],
+        ['RINCIAN PER SUB-TES', 'Jumlah Soal', 'Jawaban Benar', 'Persentase (%)']
+      ];
+
+      d.subtestResults.forEach(st => {
+        rows.push([`Sub-Tes ${st.number}: ${st.shortTitle}`, st.total, st.correct, `${st.percentage}%`]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const safeName = d.candidate.name.replace(/[^a-zA-Z0-9]/g, '_');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `Hasil_Tes_C4_Mekanik_${safeName}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetToHome() {
+      if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('testView').classList.add('hidden');
+      document.getElementById('subtestInstructionView').classList.add('hidden');
+      document.getElementById('registrationView').classList.add('hidden');
+      document.getElementById('tokenView').classList.remove('hidden');
+
+      document.getElementById('tokenForm').reset();
+      document.getElementById('candidateForm').reset();
+      updateModeCards();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
